@@ -39,7 +39,7 @@ supervisor-skills-plus/
 
 | Group | Covers | Link |
 |---|---|---|
-| **sv-supervisor** | Session brief and routing, project start-up, STATUS / TODO / ADRs / logs, lessons into research-core | [Open](skills/sv-supervisor/SKILL.md) |
+| **sv-supervisor** | Session brief and routing, which-skill help, a mode that carries out the research, project start-up, STATUS / TODO / ADRs / logs, lessons into research-core | [Open](skills/sv-supervisor/SKILL.md) |
 | **sv-quickread** | Nine-section five-minute card of one paper; optional style card | [Open](skills/sv-quickread/SKILL.md) |
 | **sv-study** | Understanding-first study of a concept, paper or chapter: restatement, diagnosis, correction; bridge back to the project | [Open](skills/sv-study/SKILL.md) |
 | **sv-idea** | Full idea evaluation, or the fatal-flaws gate only | [Open](skills/sv-idea/SKILL.md) |

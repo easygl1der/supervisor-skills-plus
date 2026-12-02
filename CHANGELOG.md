@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- `sv-supervisor-help` and `sv-supervisor-mode`, slash-only sub-commands.
+  Help answers which skill and does not start the work. Mode fuses
+  existing skills to carry out a research step and does not restate them.
+  The sub-command count is 53.
+
 ### Added (plugin packaging, version 3.1.0)
 - Repo is installable as the `sv-skills` plugin: root `plugin.json` (Agent
   Plugins), `.cursor-plugin/plugin.json`, `.claude-plugin/plugin.json` and a

@@ -14,7 +14,7 @@ See [README.md](README.md) (Chinese) or [README.en.md](README.en.md) for full de
 
 Twelve groups (ADR 0021). Each `sv-<group>` entry routes to slash-only sub-commands `sv-<group>-<name>`; `research-core` holds the shared rules. Guide: [skills/README.en.md](skills/README.en.md).
 
-- [sv-supervisor](skills/sv-supervisor/SKILL.md): session brief and routing, project start-up, records (STATUS, TODO, ADRs, logs), lessons into research-core.
+- [sv-supervisor](skills/sv-supervisor/SKILL.md): session brief and routing, which-skill help, a mode that carries out the research, project start-up, records (STATUS, TODO, ADRs, logs), lessons into research-core.
 - [sv-quickread](skills/sv-quickread/SKILL.md): nine-section five-minute card of one paper; optional style card.
 - [sv-study](skills/sv-study/SKILL.md): understanding-first study of a concept, paper or chapter with restatement and diagnosis; figures, drills, bridge to the project.
 - [sv-idea](skills/sv-idea/SKILL.md): full idea evaluation or the fatal-flaws gate.

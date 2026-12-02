@@ -9,7 +9,7 @@ ADR 0021 之后，本库按 12 个**组**组织。每组有一个总入口 `sv-<
 | 让 agent 自己挑 | 直接描述任务；对应的 `sv-<组>` 会路由，并告诉你选了哪个子命令 |
 | 精确指定 | `/sv-write-polish`、`/sv-study-paper`、`/sv-figure-plot` …… |
 
-Claude Code 和 Cursor 里名字完全一样。agent 的 skill 列表里只有 12 个总入口和 `research-core`；51 个子命令不进列表，所以拆得再细也不会让列表变挤。
+Claude Code 和 Cursor 里名字完全一样。agent 的 skill 列表里只有 12 个总入口和 `research-core`；53 个子命令不进列表，所以拆得再细也不会让列表变挤。
 
 ## 本文件的位置
 
@@ -25,7 +25,7 @@ Claude Code 和 Cursor 里名字完全一样。agent 的 skill 列表里只有 1
 
 | 组 | 子命令 | 覆盖什么 |
 |---|---|---|
-| [`sv-supervisor`](sv-supervisor/SKILL.md) | `-brief` `-init` `-records` `-harvest` | 会话简报与路由、项目初始化、STATUS / TODO / ADR / 日志、经验沉淀进 research-core |
+| [`sv-supervisor`](sv-supervisor/SKILL.md) | `-brief` `-init` `-records` `-harvest` `-help` `-mode` | 会话简报与路由、选哪个技能、把已有技能接起来做一步研究、项目初始化、STATUS / TODO / ADR / 日志、经验沉淀进 research-core |
 | [`sv-quickread`](sv-quickread/SKILL.md) | `-card` `-style` | 一篇论文的九段式五分钟速读卡；可选风格卡 |
 | [`sv-study`](sv-study/SKILL.md) | `-quick-explain` `-paper` `-chapter` `-visual-explain` `-drill` `-bridge` | 理解优先的学习：复述、诊断、纠正；接回项目 |
 | [`sv-idea`](sv-idea/SKILL.md) | `-evaluate` `-fatal-flaws` | 完整的 idea 评估，或只做致命缺陷早筛 |
@@ -50,6 +50,8 @@ Claude Code 和 Cursor 里名字完全一样。agent 的 skill 列表里只有 1
 **审稿回合**：`sv-feedback-revise`（回复表）→ `sv-feedback-rebuttal` → `sv-write-humanize-letter` → `sv-review-loop`。
 
 **组会**：`sv-supervisor-brief` → `sv-slides-weekly` → `sv-write-humanize-slides` → `sv-supervisor-records`（会议记录）。
+
+**把论文和研究关联起来**：`sv-supervisor-mode`（它加载 study、bridge 和 write；不是一套新流程）。
 
 ## 与手册的对应
 

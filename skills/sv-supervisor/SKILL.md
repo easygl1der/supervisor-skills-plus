@@ -1,12 +1,10 @@
 ---
 name: sv-supervisor
 description: >-
-  Entry point for running a research project: a start-up interview that
-  writes research.yaml and docs, a session brief with stage, deadline,
-  blockers and next skills, project records (STATUS, TODO, decisions, logs),
-  and lessons harvested into research-core. Routes to one sv-supervisor sub-
-  command and says which. Use when starting a session or project, or
-  updating records.
+  Entry point for a research project: session brief, start-up, records,
+  lessons, which-skill help, and a mode that runs the work by loading other
+  skills. Routes to one sv-supervisor sub-command and says which. Use when
+  starting a session, picking a skill, or carrying out the research.
 license: CC-BY-NC-SA-4.0
 ---
 
@@ -23,17 +21,22 @@ called directly; they are not auto-selected.
 
 | The user says | Sub-command |
 |---|---|
-| where are we, what next, start of a session, which skill fits; a reading or learning request | `sv-supervisor-brief` |
+| where are we, what next, start of a session, a reading or learning request that only needs a route | `sv-supervisor-brief` |
+| which skill, I don't know which skill, map of the skills, /sv-supervisor-help | `sv-supervisor-help` |
+| do the research, connect the papers to the project, write that association, fuse the skills and carry out the step | `sv-supervisor-mode` |
 | new project, this repo has no `research.yaml` | `sv-supervisor-init` |
 | update STATUS or TODO, record a decision (ADR), sources of truth, sync guard, de-accrete docs, Linear mirror, log a group meeting | `sv-supervisor-records` |
 | harvest lessons at a milestone, propose rules for research-core, start a new field profile | `sv-supervisor-harvest` |
 
 The former `sv-supervisor` text is in `references/procedure.md`, its
-brief script in `scripts/session_brief.py`.
+brief script in `scripts/session_brief.py`. Which-skill questions are
+`sv-supervisor-help`. Carrying out the research is `sv-supervisor-mode`.
 
 See: references/procedure.md
 
 ## Hand-offs outside this group
 
-- The work itself: `sv-write`, `sv-review`, `sv-feedback`, and the skills
-  the brief's routing table names.
+- Which skill: `sv-supervisor-help`. Carrying out the research:
+  `sv-supervisor-mode` (it loads the leaf skills).
+- When a leaf skill was already named: `sv-write`, `sv-review`,
+  `sv-feedback`, and the skills the brief names.

@@ -14,7 +14,7 @@ group loads.
 | choose exactly | `/sv-write-polish`, `/sv-study-paper`, `/sv-figure-plot`, ... |
 
 Names are the same in Claude Code and Cursor. Only the 12 entries and
-`research-core` sit in the agent's skill list; the 51 sub-commands do not,
+`research-core` sit in the agent's skill list; the 53 sub-commands do not,
 so adding precision does not crowd the list.
 
 ## Where this file sits
@@ -31,7 +31,7 @@ so adding precision does not crowd the list.
 
 | Group | Sub-commands | What it covers |
 |---|---|---|
-| [`sv-supervisor`](sv-supervisor/SKILL.md) | `-brief` `-init` `-records` `-harvest` | Session brief and routing, project start-up, STATUS / TODO / ADRs / logs, lessons into research-core |
+| [`sv-supervisor`](sv-supervisor/SKILL.md) | `-brief` `-init` `-records` `-harvest` `-help` `-mode` | Session brief and routing, which-skill help, a mode that carries out one research step, project start-up, STATUS / TODO / ADRs / logs, lessons into research-core |
 | [`sv-quickread`](sv-quickread/SKILL.md) | `-card` `-style` | Nine-section five-minute card of one paper; optional style card |
 | [`sv-study`](sv-study/SKILL.md) | `-quick-explain` `-paper` `-chapter` `-visual-explain` `-drill` `-bridge` | Understanding-first study with restatement and diagnosis; bridge to the project |
 | [`sv-idea`](sv-idea/SKILL.md) | `-evaluate` `-fatal-flaws` | Full idea evaluation, or the early fatal-flaws gate only |
@@ -65,6 +65,8 @@ cards → `sv-litreview-map`; a plan → `sv-proposal`.
 
 **Group meeting.** `sv-supervisor-brief` → `sv-slides-weekly` →
 `sv-write-humanize-slides` → `sv-supervisor-records` (meeting log).
+
+**Associating papers with the research.** `sv-supervisor-mode` (it loads study, bridge and write; it is not a new procedure).
 
 ## Handbook cross-reference
 

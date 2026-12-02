@@ -1,4 +1,4 @@
-<!-- Moved from skills/research-supervisor/SKILL.md by ADR 0021 (2026-10-18); licence CC-BY-NC-SA-4.0. Section text unchanged; pointers updated. -->
+<!-- Moved from skills/research-supervisor/SKILL.md by ADR 0021 (2026-10-18); licence CC-BY-NC-SA-4.0. Section text unchanged except the which-skill pointer added 2026-12-02; pointers updated. -->
 
 # Research Supervisor
 
@@ -33,9 +33,11 @@ when the deadline was (`note:n04` §5 S1-S10, §1.1, §1.5).
 
 - Start of a work session on a project ("where are we?", "what next?").
 - A new project, or a repo with no `research.yaml`.
-- The user is unsure which skill fits a request.
 - A reading or learning request (a paper, a textbook chapter, a concept,
   a set of papers, a proposal): route by intent, with or without a project.
+
+Which-skill questions go to `sv-supervisor-help` and are not answered from
+this file. Carrying out the research goes to `sv-supervisor-mode`.
 
 ## When NOT to use this skill
 

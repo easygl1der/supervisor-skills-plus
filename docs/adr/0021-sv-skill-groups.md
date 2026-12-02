@@ -128,6 +128,7 @@ SG 上这 26 个一个都没装。`~/.claude/skills` → `~/.codex/skills` → `
 - ADR 0004 被部分取代：study 仍是一组，但讲解图工具包移到 sv-figure-explain。ADR 0007–0011 中 `skills/study/kit/` 的路径改为 `skills/sv-figure-explain/kit/`，决策本身不变。
 - 实施第 4 步时的两处说明（2026-10-18）：`sv-figure-drawio` 的 SKILL.md（424 行）按 owner 要求原样保留，只改了 name 和调用名，是 100 行上限的唯一例外；`sv-figure-plot`、`sv-figure-html`、`sv-figure-poster` 没有专门的来源内容，目前只组合已有的规则文件（tools.md、design-rules.md、kit、experimental-results.md），poster 明说暂无专门规则，后续由 `sv-supervisor-harvest` 补。
 - 2026-10-19 新增子命令 `sv-experiment-prereg`（预注册确证性分析，git 可审计），子命令总数变为 51、目录总数 64。选型时做过外部 hot-skills 调研；调研稿已从本库删除，决策以本 ADR 与 CHANGELOG 为准。
+- 2026-12-02 新增子命令 `sv-supervisor-help` 与 `sv-supervisor-mode`。Help 只回答该用哪个 skill，不开始工作。Mode 把已有技能接起来完成一个研究步骤，不复述那些技能。子命令总数变为 53。
 - ADR 0001–0020 作为历史保留旧名，不改写。
 - 不留旧名的 pointer stub（同 ADR 0019 的理由）。
 

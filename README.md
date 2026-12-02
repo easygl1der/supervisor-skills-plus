@@ -39,7 +39,7 @@ supervisor-skills-plus/
 
 | 组 | 覆盖什么 | 链接 |
 |---|---|---|
-| **sv-supervisor** | 会话简报与路由、项目初始化、STATUS / TODO / ADR / 日志、经验沉淀进 research-core | [打开](skills/sv-supervisor/SKILL.md) |
+| **sv-supervisor** | 会话简报与路由、选哪个技能、把已有技能接起来做研究、项目初始化、STATUS / TODO / ADR / 日志、经验沉淀进 research-core | [打开](skills/sv-supervisor/SKILL.md) |
 | **sv-quickread** | 一篇论文的九段式五分钟速读卡；可选风格卡 | [打开](skills/sv-quickread/SKILL.md) |
 | **sv-study** | 理解优先地学一个概念、一篇论文或一章教材：复述、诊断、纠正；接回项目 | [打开](skills/sv-study/SKILL.md) |
 | **sv-idea** | 完整的 idea 评估（五维、生命周期、范式探针），或只做致命缺陷早筛 | [打开](skills/sv-idea/SKILL.md) |
