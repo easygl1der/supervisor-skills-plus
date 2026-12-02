@@ -32,3 +32,7 @@ See: ../sv-study/references/session-save.md
 
 The restatement (protocol step 6) is required unless the learner asks for
 notes only, and that choice is recorded. Figures: `sv-study-visual-explain`.
+
+When the user asked to be told once, say it in plain speech. No lecture
+labels. Add a picture one part at a time. Do not edit their manuscript
+here. Finished prose goes to `sv-write-panel`.

@@ -85,6 +85,9 @@ palette was judged "too AI" in the group chat (`arc:chat:group@2026-10-02T22:28`
 5. Say which profiles and overlays were loaded and their status. Without
    `research.yaml`, use the `academic` profile, no overlays, and report
    venue-dependent rules as unknown.
+6. When the prose is Chinese, load `zh.md` in this folder. It owns Chinese
+   syntax, claim-type boundaries, and grant prose. Where it is silent, this
+   file still applies.
 
 ## The one question
 

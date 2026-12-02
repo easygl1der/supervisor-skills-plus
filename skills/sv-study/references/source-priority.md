@@ -13,6 +13,7 @@ fix a claim or a number.
 4. Conflicts
 5. Session opener
 6. Assigned-readings packs
+7. Why, and what the record does not say
 
 ## 1. Source stack
 
@@ -114,3 +115,10 @@ when that ledger exists). Resolve that path, then run section 2.
 
 Treat `transcript.md` in these packs as priority 4 even when the header
 mentions MinerU. This session re-extracts the official PDF.
+
+## 7. Why, and what the record does not say
+
+When the explanation says why a design or a result is the way it is, cite
+the paper, the ADR, or the note that records the reason. Mark an inference
+the source does not state. Name the question that record does not answer.
+Do not fill that gap from memory.

@@ -63,6 +63,8 @@ transformative, surpass, excel, breakthrough.
 
 **Chinese**: 卓越、首次、唯一、最高、完美、碾压、遥遥领先、颠覆性、最优。
 
+Also scan these Chinese surfaces the same way. A hit is not a deletion, and a technical sense stays: 赋能、无缝、彰显、深入探讨、近年来受到广泛关注、拭目以待. 闭环 stays when it names a control loop. Chinese syntax, hedges, and grant prose are in `humanize/zh.md`, not in this list. A proved claim is not silently weakened here; a missing check is flagged outside the sentence.
+
 **Also flagged by `sv-review-once`** (merged into this list in
 this library): general-purpose, is capable of, sentence-initial
 "Yet", differentiate, reveal, exhibit superior capability, exceed, highlight

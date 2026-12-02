@@ -11,6 +11,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Help answers which skill and does not start the work. Mode fuses
   existing skills to carry out a research step and does not restate them.
   The sub-command count is 53.
+- `sv-write-humanize-zh` and `sv-write-panel`. Chinese academic de-AI rules
+  live in `skills/sv-write/references/humanize/zh.md` (syntax, claim
+  boundaries, grants, and a mined style). The panel starts three reviewers
+  that do not see each other, then merges one draft. Article order: translate
+  only when Chinese must become English, then the panel, then
+  `sv-write-humanize-audit`. The sub-command count is 55.
 
 ### Added (plugin packaging, version 3.1.0)
 - Repo is installable as the `sv-skills` plugin: root `plugin.json` (Agent

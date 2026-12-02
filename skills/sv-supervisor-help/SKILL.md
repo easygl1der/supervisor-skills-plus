@@ -2,10 +2,10 @@
 name: sv-supervisor-help
 description: >-
   Answers which supervisor skill fits a request and does not start the work.
-  Names one skill, gives at most one example prompt, and points at the
-  SKILL.md that owns the procedure instead of restating it. A request to do
-  the research loads supervisor mode. Use when the user does not know which
-  skill to run or asks for a map of the skills.
+  Names the skill and, when a recipe exists, the ordered skill names, with
+  at most one example prompt. Points at the SKILL.md that owns the procedure
+  instead of restating it. Use when the user does not know which skill to
+  run, asks how to proceed, or asks for a map of the skills.
 license: CC-BY-NC-SA-4.0
 disable-model-invocation: true
 ---
@@ -27,13 +27,14 @@ See: references/skill-map.md
 ## Answer
 
 - Lead with the skill name.
+- When the map has a recipe for this situation, give that recipe as ordered
+  skill names, one line each. Do not paste how those skills run.
 - Give at most one example prompt.
 - Link the SKILL.md that owns the procedure.
-- Do not restate that procedure.
 - Keep the answer short.
 
-When they want the research done, the default is `sv-supervisor-mode`, not
-a hand-written sequence of leaf skills.
+When they want the research done, name `sv-supervisor-mode` and stop.
+The recipe shows which skills that mode will load. Do not start them.
 
 ## Not a help question
 

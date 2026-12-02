@@ -14,7 +14,7 @@ group loads.
 | choose exactly | `/sv-write-polish`, `/sv-study-paper`, `/sv-figure-plot`, ... |
 
 Names are the same in Claude Code and Cursor. Only the 12 entries and
-`research-core` sit in the agent's skill list; the 53 sub-commands do not,
+`research-core` sit in the agent's skill list; the 55 sub-commands do not,
 so adding precision does not crowd the list.
 
 ## Where this file sits
@@ -38,7 +38,7 @@ so adding precision does not crowd the list.
 | [`sv-litreview`](sv-litreview/SKILL.md) | `-survey` `-map` | Survey-grade literature review; map of what you have read |
 | [`sv-proposal`](sv-proposal/SKILL.md) | `-kaiti` `-grant` `-statement` | Thesis proposal, grant application, research statement |
 | [`sv-experiment`](sv-experiment/SKILL.md) | `-freeze` `-prereg` `-runs` `-numbers` `-replication` | Frozen inputs, pre-registered confirmatory analyses with a git audit, runs log, traceable numbers, replication artifact |
-| [`sv-write`](sv-write/SKILL.md) | `-skeleton` `-intro` `-section` `-polish` `-translate` `-critique` `-humanize-paper` `-humanize-report` `-humanize-slides` `-humanize-letter` `-humanize-audit` `-style-mine` `-style-apply` | Everything about prose: plan, draft, polish, translate, critique, de-AI by scenario, venue style |
+| [`sv-write`](sv-write/SKILL.md) | `-skeleton` `-intro` `-section` `-polish` `-translate` `-critique` `-humanize-paper` `-humanize-zh` `-humanize-report` `-humanize-slides` `-humanize-letter` `-humanize-audit` `-panel` `-style-mine` `-style-apply` | Everything about prose: plan, draft, polish, translate, critique, de-AI in English or Chinese, a three-reviewer panel, venue style |
 | [`sv-figure`](sv-figure/SKILL.md) | `-design` `-drawio` `-plot` `-tikz` `-html` `-poster` `-explain` | Every kind of figure, from design advice to draw.io reconstruction and code plots |
 | [`sv-review`](sv-review/SKILL.md) | `-once` `-loop` | Read-only pre-submission audit; bounded multi-round check |
 | [`sv-feedback`](sv-feedback/SKILL.md) | `-revise` `-guidance` `-rebuttal` | Tracked revisions from comments, expert guidance records, rebuttal plans |
@@ -66,7 +66,9 @@ cards → `sv-litreview-map`; a plan → `sv-proposal`.
 **Group meeting.** `sv-supervisor-brief` → `sv-slides-weekly` →
 `sv-write-humanize-slides` → `sv-supervisor-records` (meeting log).
 
-**Associating papers with the research.** `sv-supervisor-mode` (it loads study, bridge and write; it is not a new procedure).
+**Associating papers with the research.** `sv-supervisor-mode`. It loads `sv-study-paper`, `sv-study-bridge`, and `sv-write-panel`.
+
+**Article language.** `sv-write-translate` only when a Chinese draft must become English. Then `sv-write-panel` (language, critique, and open research moves at once; a mined style binds only the language reviewer). Then `sv-write-humanize-audit`. The order is `sv-write/references/writing-panel.md`. Chinese rules are `sv-write/references/humanize/zh.md`.
 
 ## Handbook cross-reference
 

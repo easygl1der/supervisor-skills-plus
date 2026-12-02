@@ -1,12 +1,10 @@
 ---
 name: sv-write
 description: >-
-  Entry point for research writing: paper skeletons, Introductions and other
-  sections, polishing and Chinese-to-English rewriting, critique without
-  edits, de-AI editing of papers, reports, slides and letters, and mining or
-  applying venue style. Routes to one sv-write sub-command and says which.
-  Use when the user asks to write, revise, polish, de-AI or style research
-  text.
+  Entry point for research writing: skeletons, sections, polish, translation,
+  critique, de-AI in English or Chinese, a parallel review panel, and venue
+  style. Routes to one sv-write sub-command and says which. Use when the user
+  asks to write, revise, polish, de-AI or style research text.
 license: CC-BY-NC-SA-4.0
 ---
 
@@ -16,18 +14,24 @@ license: CC-BY-NC-SA-4.0
 
 This is the router of the writing group (ADR 0021). It does no writing
 itself: it picks one sub-command, says so in one line ("Routing to
-`sv-write-polish`: light language pass only."), loads that sub-command's
-SKILL.md and follows it. The user can also call any sub-command directly
-with `/sv-write-<name>`; sub-commands are not auto-selected.
+`sv-write-panel`: three reviewers, then one draft."), loads that
+sub-command's SKILL.md and follows it. The user can also call any
+sub-command directly with `/sv-write-<name>`; sub-commands are not
+auto-selected.
 
-If the request fits two rows equally well, ask one question that names the
-two candidates. Never run several sub-commands in one go unless the user
-asked for that sequence.
+Prose to write, or language to finish, routes to `sv-write-panel`. That
+panel loads the drafter and the reviewers. Route to one other row only
+when the user named that sub-command, or asked for that one job alone:
+a skeleton, a critique with no rewrite, an audit, a style mine, or a
+style apply. If two of those rows fit equally, ask one question that
+names them.
 
 ## Routing table
 
 | The user says | Sub-command |
 |---|---|
+| finish the language, write or revise the prose, de-AI and review together | `sv-write-panel` |
+| Chinese academic de-AI only | `sv-write-humanize-zh` |
 | paper skeleton, logic chain, thinking template, plan a benchmark paper | `sv-write-skeleton` |
 | write or restructure the Introduction, outline the Intro | `sv-write-intro` |
 | write a section, turn results or notes into text, abstract, full draft | `sv-write-section` |
@@ -51,10 +55,13 @@ These files live once, in this folder, and the sub-commands point here:
 - `faithfulness.md`, `section-conventions.md`, `academic-phrasebank.md`,
   `ai-tone-guardrails.md` (editing existing prose).
 - `humanize/`: the de-AI core (`core.md`), its diagnosis, editing contract,
-  pattern catalog and the avoid-ai-writing licence.
+  pattern catalog, the Chinese rules (`zh.md`), and the avoid-ai-writing
+  licence.
+- `writing-panel.md`: three reviewers, then one merged draft.
 
 See: references/faithfulness.md
 See: references/humanize/core.md
+See: references/writing-panel.md
 
 ## Hand-offs outside this group
 

@@ -33,9 +33,9 @@ asked which skill, stop and load `../sv-supervisor-help/SKILL.md`.
    for what transfers. Load `sv-idea` only when judging a new idea. Load
    `sv-experiment` only when printed numbers must be traceable. Project
    records go through `sv-supervisor-records`.
-5. Write the association by loading `sv-write-section` for new prose or
-   `sv-write-polish` for an existing note. Follow the project's writing
-   standard. Do not restate that standard.
+5. Write or revise the association by loading `sv-write-panel`. A request
+   that names one writing skill alone loads that skill instead. Follow the
+   project's writing standard. Do not restate that standard or the panel.
 
 ## Citation
 
