@@ -6,6 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- `sv-supervisor-help` is renamed `sv-help`: one model-visible skill that
+  owns the procedure and `references/skill-map.md`, no longer a slash-only
+  sv-supervisor sub-command. The sub-command count is 54.
+
 ### Added
 - `sv-supervisor-help` and `sv-supervisor-mode`, slash-only sub-commands.
   Help answers which skill and does not start the work. Mode fuses

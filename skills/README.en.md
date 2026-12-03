@@ -13,8 +13,9 @@ group loads.
 | let the agent pick | describe the task; the matching `sv-<group>` routes it and tells you which sub-command it chose |
 | choose exactly | `/sv-write-polish`, `/sv-study-paper`, `/sv-figure-plot`, ... |
 
-Names are the same in Claude Code and Cursor. Only the 12 entries and
-`research-core` sit in the agent's skill list; the 55 sub-commands do not,
+Names are the same in Claude Code and Cursor. Only the 12 entries,
+`research-core` and [`sv-help`](sv-help/SKILL.md) (which sv skill fits; type
+`sv help`) sit in the agent's skill list; the 54 sub-commands do not,
 so adding precision does not crowd the list.
 
 ## Where this file sits
@@ -31,7 +32,7 @@ so adding precision does not crowd the list.
 
 | Group | Sub-commands | What it covers |
 |---|---|---|
-| [`sv-supervisor`](sv-supervisor/SKILL.md) | `-brief` `-init` `-records` `-harvest` `-help` `-mode` | Session brief and routing, which-skill help, a mode that carries out one research step, project start-up, STATUS / TODO / ADRs / logs, lessons into research-core |
+| [`sv-supervisor`](sv-supervisor/SKILL.md) | `-brief` `-init` `-records` `-harvest` `-mode` | Session brief and routing, which-skill help, a mode that carries out one research step, project start-up, STATUS / TODO / ADRs / logs, lessons into research-core |
 | [`sv-quickread`](sv-quickread/SKILL.md) | `-card` `-style` | Nine-section five-minute card of one paper; optional style card |
 | [`sv-study`](sv-study/SKILL.md) | `-quick-explain` `-paper` `-chapter` `-visual-explain` `-drill` `-bridge` | Understanding-first study with restatement and diagnosis; bridge to the project |
 | [`sv-idea`](sv-idea/SKILL.md) | `-evaluate` `-fatal-flaws` | Full idea evaluation, or the early fatal-flaws gate only |

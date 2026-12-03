@@ -16,7 +16,7 @@ names only. Mode loads those skills. Help does not.
 | Situation | Name |
 |---|---|
 | where are we, what next, start of a session, a reading or learning request that only needs a route | `sv-supervisor-brief` |
-| which skill, a map of the skills, unsure which skill fits | `sv-supervisor-help` |
+| which skill, a map of the skills, unsure which skill fits | `sv-help` |
 | do the research, connect the papers to the project, write that association, carry out the step | `sv-supervisor-mode` |
 
 `sv-supervisor-init`, `sv-supervisor-records`, and `sv-supervisor-harvest`

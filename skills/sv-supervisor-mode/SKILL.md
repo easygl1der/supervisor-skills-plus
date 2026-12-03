@@ -17,8 +17,8 @@ Fuses the existing supervisor skills into how to carry out one research
 step. Load each leaf skill when the step reaches it. Do not copy its
 procedure, and do not invent a method the sources do not contain.
 
-Which-skill questions belong to `sv-supervisor-help`. If the user only
-asked which skill, stop and load `../sv-supervisor-help/SKILL.md`.
+Which-skill questions belong to `sv-help`. If the user only
+asked which skill, stop and load `../sv-help/SKILL.md`.
 
 ## Steps
 
