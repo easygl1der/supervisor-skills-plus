@@ -7,6 +7,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Changed
+- `sv-help` has two modes. A which-skill or map question still gets names,
+  a recipe, one example prompt, and a link. A task now gets a plan table
+  (step, skill, main thread or subagent, input and output, what the user
+  decides) with checkpoint rows, and nothing runs until the user replies
+  in chat. On go, `sv-supervisor-mode` runs the confirmed rows (new step 0)
+  and stops at each checkpoint. Recipes moved from `skill-map.md` into
+  `skills/sv-help/references/recipes.md` as plan-table templates: written
+  report to an advisor, understanding papers before a deadline, review
+  before sending, weekly report, connect papers to the project.
 - `sv-supervisor-help` is renamed `sv-help`: one model-visible skill that
   owns the procedure and `references/skill-map.md`, no longer a slash-only
   sv-supervisor sub-command. The sub-command count is 54.

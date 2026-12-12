@@ -1,42 +1,68 @@
 ---
 name: sv-help
 description: >-
-  Answers which sv skill fits a request and does not start the work. Names
-  the skill, the ordered recipe when one exists, and at most one example
-  prompt, and points at the SKILL.md that owns the procedure. Use when the
-  user types sv help, asks which sv skill to use, or wants a map of the sv
-  skills.
+  Answers which sv skill fits a request, or turns a task into a plan table
+  of steps, skills, who runs each, and what the user decides, then waits
+  for the user to confirm before sv-supervisor-mode runs it. Use when the
+  user types sv help, asks which sv skill to use, wants a skill map, or
+  brings a research task.
 license: CC-BY-NC-SA-4.0
 ---
 
 # sv-help
 
-Controller for a which-skill question. A help question does not start the
-work.
+Two modes. A which-skill or map question gets names. A task gets a plan
+table the user confirms. Nothing runs until the user answers in chat.
 
 ## Before you answer
 
 Read `references/skill-map.md` and the target skill's SKILL.md before
 quoting either. Trust the target SKILL.md when it disagrees with the map.
 Within one group, point at that group's SKILL.md. Do not paste its routing
-table.
+table. For a task, read `references/recipes.md` and start from the closest
+recipe.
 
 See: references/skill-map.md
+See: references/recipes.md
 
-## Answer
+## Which-skill or map question
 
 - Lead with the skill name.
-- When the map has a recipe for this situation, give that recipe as ordered
-  skill names, one line each. Do not paste how those skills run.
+- When a recipe fits this situation, give it as ordered skill names, one
+  line each. Do not paste how those skills run.
 - Give at most one example prompt.
 - Link the SKILL.md that owns the procedure.
 - Keep the answer short.
 
-When they want the research done, name `sv-supervisor-mode` and stop.
-The recipe shows which skills that mode will load. Do not start them.
+## A task: show the plan
 
-## Not a help question
+A task asks for work: write the report, understand these papers, connect
+the papers to the project, review the draft before it goes out.
 
-If the message asks to do the research (connect papers, write the note,
-carry out a step), load `../sv-supervisor-mode/SKILL.md` and do the work.
-Say once that supervisor mode is on. Do not answer with a skill list.
+1. Take the closest recipe and adapt its rows to the request. With no
+   recipe, build the rows from the skill map.
+2. Show one table with the columns
+   `# | step | skill | who | input → output | user decides`.
+   "who" is main thread or subagent, and says which rows run in parallel.
+   Keep it to about eight rows.
+3. Keep in the main thread every step where the user's own judgment is the
+   output: an evaluation, a dialogue, a rehearsal. A subagent row only
+   reads sources and writes its own new files.
+4. Add a checkpoint row after each batch of subagent rows, and one before
+   final text when there is final text.
+5. Under the table, write three lines:
+   - Not done: what this plan leaves out.
+   - Comes back to you: the checkpoint rows.
+   - Blocking question: the one question whose answer changes the table,
+     or none.
+6. End with: "Reply go, or edit or drop rows."
+
+Do not load the listed skills, write files, or start subagents before the
+user answers in chat.
+
+## After the user answers
+
+- Edits or dropped rows: show the revised table with the same last line.
+- Go: load `../sv-supervisor-mode/SKILL.md` and hand it the confirmed
+  table. Say once that supervisor mode is on.
+- A plain which-skill follow-up stays in this skill.

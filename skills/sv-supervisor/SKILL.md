@@ -22,21 +22,22 @@ called directly; they are not auto-selected.
 | The user says | Sub-command |
 |---|---|
 | where are we, what next, start of a session, a reading or learning request that only needs a route | `sv-supervisor-brief` |
-| which skill, I don't know which skill, map of the skills, /sv-help | `sv-help` |
+| which skill, I don't know which skill, map of the skills, plan this task, /sv-help | `sv-help` |
 | do the research, connect the papers to the project, write that association, fuse the skills and carry out the step | `sv-supervisor-mode` |
 | new project, this repo has no `research.yaml` | `sv-supervisor-init` |
 | update STATUS or TODO, record a decision (ADR), sources of truth, sync guard, de-accrete docs, Linear mirror, log a group meeting | `sv-supervisor-records` |
 | harvest lessons at a milestone, propose rules for research-core, start a new field profile | `sv-supervisor-harvest` |
 
 The former `sv-supervisor` text is in `references/procedure.md`, its
-brief script in `scripts/session_brief.py`. Which-skill questions are
-`sv-help`. Carrying out the research is `sv-supervisor-mode`.
+brief script in `scripts/session_brief.py`. Which-skill questions and
+task plans are `sv-help`, which shows a plan table and waits for the user
+to confirm. `sv-supervisor-mode` runs the confirmed rows.
 
 See: references/procedure.md
 
 ## Hand-offs outside this group
 
-- Which skill: `sv-help`. Carrying out the research:
-  `sv-supervisor-mode` (it loads the leaf skills).
+- Which skill, or a plan for a task: `sv-help`. Running the confirmed
+  plan: `sv-supervisor-mode` (it loads the leaf skills).
 - When a leaf skill was already named: `sv-write`, `sv-review`,
   `sv-feedback`, and the skills the brief names.

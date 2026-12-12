@@ -5,8 +5,9 @@ description: >-
   each part, without copying their procedures. Locates the research object,
   reads the paper through its atlas and transcript, separates proof from
   derivation and conjecture, and writes the association through the writing
-  skills and the project standard. Use when the user asks to connect papers
-  to the project, write that association, or fuse the skills and do the work.
+  skills and the project standard, or runs a plan confirmed in sv-help.
+  Use when the user asks to connect papers to the project, write
+  that association, or fuse the skills and do the work.
 license: CC-BY-NC-SA-4.0
 disable-model-invocation: true
 ---
@@ -20,7 +21,18 @@ procedure, and do not invent a method the sources do not contain.
 Which-skill questions belong to `sv-help`. If the user only
 asked which skill, stop and load `../sv-help/SKILL.md`.
 
+## Step 0: a confirmed plan
+
+If `sv-help` handed over a plan table the user confirmed, run its rows in
+order instead of the steps below. A subagent row goes to a subagent that
+writes only its own new files and reports back. Rows marked parallel
+start together. At a checkpoint row, stop and discuss with the user
+before the next row. Rows the user dropped stay dropped.
+
 ## Steps
+
+With no confirmed plan, these steps are the default plan for connecting
+papers to the project.
 
 1. Locate the research object in the project's own words: the plan, the
    note, or `TASKS.md`. Do not rename it into a method the sources do not
@@ -52,5 +64,6 @@ asked to init a project.
 
 ## Stop
 
-Stop after the artifact the user asked for. Do not edit a submitted plan
+Stop at each checkpoint and after the last row. With no confirmed plan,
+the last row is the artifact the user asked for. Do not edit a submitted plan
 unless they asked. Do not open a second deliverable they did not ask for.

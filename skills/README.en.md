@@ -14,9 +14,10 @@ group loads.
 | choose exactly | `/sv-write-polish`, `/sv-study-paper`, `/sv-figure-plot`, ... |
 
 Names are the same in Claude Code and Cursor. Only the 12 entries,
-`research-core` and [`sv-help`](sv-help/SKILL.md) (which sv skill fits; type
-`sv help`) sit in the agent's skill list; the 54 sub-commands do not,
-so adding precision does not crowd the list.
+`research-core` and [`sv-help`](sv-help/SKILL.md) (which sv skill fits, or a
+plan table for a task that runs after you confirm; type `sv help`) sit
+in the agent's skill list; the 54 sub-commands do not, so adding
+precision does not crowd the list.
 
 ## Where this file sits
 

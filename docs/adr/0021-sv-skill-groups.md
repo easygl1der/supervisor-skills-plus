@@ -131,6 +131,7 @@ SG 上这 26 个一个都没装。`~/.claude/skills` → `~/.codex/skills` → `
 - 2026-12-02 新增子命令 `sv-supervisor-help` 与 `sv-supervisor-mode`。Help 只回答该用哪个 skill，不开始工作。Mode 把已有技能接起来完成一个研究步骤，不复述那些技能。子命令总数变为 53。
 - 2026-12-02 新增 `sv-write-humanize-zh` 与 `sv-write-panel`。中文规则写在 `humanize/zh.md`，不写进 SKILL.md。Panel 同时起三路互不看见的审阅（中文或英文去 AI 味、只挑错、研究上还可能怎么走），再合成一稿。风格档只约束语言那一路。Help 可以列出顺序上的技能名，仍不开始工作。子命令总数变为 55。
 - 2026-12-04 `sv-supervisor-help` 改名为独立 skill `sv-help`，模型可自动调用，不再算 sv-supervisor 的子命令（owner 要求，agent 原先看不到只能斜杠点名的 help）。子命令总数变为 54。
+- 2026-12-12 `sv-help` 分两种：问该用哪个 skill 时照旧只给名字；交来一件事时先出计划表（步骤、skill、主线程还是子 agent、输入到输出、用户要决定什么，带检查点行），用户在对话里回 go 之前什么都不跑。确认后交给 `sv-supervisor-mode` 按行执行（新增第 0 步），每个检查点停下来讨论。配方从 `skill-map.md` 移到 `sv-help/references/recipes.md`，写成计划表模板（owner 批准）。取代上面“Help 只回答该用哪个 skill，不开始工作”的说法。
 - ADR 0001–0020 作为历史保留旧名，不改写。
 - 不留旧名的 pointer stub（同 ADR 0019 的理由）。
 

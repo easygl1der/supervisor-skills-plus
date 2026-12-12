@@ -36,8 +36,9 @@ when the deadline was (`note:n04` §5 S1-S10, §1.1, §1.5).
 - A reading or learning request (a paper, a textbook chapter, a concept,
   a set of papers, a proposal): route by intent, with or without a project.
 
-Which-skill questions go to `sv-help` and are not answered from
-this file. Carrying out the research goes to `sv-supervisor-mode`.
+Which-skill questions and task plans go to `sv-help` and are not answered
+from this file. `sv-help` shows a plan table and waits for the user to
+confirm; `sv-supervisor-mode` runs the confirmed rows.
 
 ## When NOT to use this skill
 

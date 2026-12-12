@@ -7,9 +7,10 @@ disagree, trust the SKILL.md.
 
 ## Default
 
-When the user wants the research done, name `sv-supervisor-mode` and stop.
-A which-skill question does not start the work. Recipes below are ordered
-names only. Mode loads those skills. Help does not.
+When the user brings a task, `sv-help` shows a plan table from
+`recipes.md`, next to this file, and waits for the user to confirm.
+`sv-supervisor-mode` runs the confirmed rows. A which-skill question gets
+names only.
 
 ## Brief, help, and mode
 
@@ -71,25 +72,3 @@ Open the group SKILL.md for the row. Do not rebuild its table here.
 `sv-supervisor-mode` is the skill that limits `sv-idea` to judging a new
 idea and `sv-experiment` to printed numbers that must be traceable. Do not
 restate that playbook here.
-
-## Recipes
-
-Ordered names. They do not say how to run a skill.
-
-Connect the papers to the project and write the association:
-
-1. `sv-supervisor-mode`
-2. It loads `sv-study-paper`, then `sv-study-bridge`, then `sv-write-panel`.
-3. The panel's three reviewers are `sv-write-humanize-zh` or
-   `sv-write-humanize-paper`, `sv-write-critique`, and `sv-study-bridge`.
-4. `sv-write-humanize-audit` only when they asked to finish the piece.
-
-Finish the language of an article:
-
-1. `sv-write-translate` only when a Chinese draft must become English.
-2. `sv-write-panel`.
-3. `sv-write-humanize-audit`.
-
-Understand one thing, with no manuscript edit: `sv-study-quick-explain` or
-`sv-study-paper`. A one-shot explanation stays in study. Finished prose
-goes to the panel.

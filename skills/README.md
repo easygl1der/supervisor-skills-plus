@@ -9,7 +9,7 @@ ADR 0021 之后，本库按 12 个**组**组织。每组有一个总入口 `sv-<
 | 让 agent 自己挑 | 直接描述任务；对应的 `sv-<组>` 会路由，并告诉你选了哪个子命令 |
 | 精确指定 | `/sv-write-polish`、`/sv-study-paper`、`/sv-figure-plot` …… |
 
-Claude Code 和 Cursor 里名字完全一样。agent 的 skill 列表里只有 12 个总入口、`research-core` 和 [`sv-help`](sv-help/SKILL.md)（问该用哪个 sv skill，输入 `sv help` 即可）；54 个子命令不进列表，所以拆得再细也不会让列表变挤。
+Claude Code 和 Cursor 里名字完全一样。agent 的 skill 列表里只有 12 个总入口、`research-core` 和 [`sv-help`](sv-help/SKILL.md)（问该用哪个 sv skill，或把一件事排成计划表、你确认后再做，输入 `sv help` 即可）；54 个子命令不进列表，所以拆得再细也不会让列表变挤。
 
 ## 本文件的位置
 
@@ -51,7 +51,7 @@ Claude Code 和 Cursor 里名字完全一样。agent 的 skill 列表里只有 1
 
 **组会**：`sv-supervisor-brief` → `sv-slides-weekly` → `sv-write-humanize-slides` → `sv-supervisor-records`（会议记录）。
 
-**把论文和研究关联起来**：`sv-supervisor-mode`。它加载 `sv-study-paper`、`sv-study-bridge` 和 `sv-write-panel`。
+**把论文和研究关联起来**：`sv-help` 先列计划表，你回 go 之后由 `sv-supervisor-mode` 按行执行。默认计划加载 `sv-study-paper`、`sv-study-bridge` 和 `sv-write-panel`。其他任务的计划表模板在 [`sv-help/references/recipes.md`](sv-help/references/recipes.md)。
 
 **文章语言**：中文稿要变成英文时先 `sv-write-translate`，否则保持原文语言。然后 `sv-write-panel`（语言、挑错、研究可能性三路同时，风格档只进语言那一路）。最后 `sv-write-humanize-audit`。细则在 `sv-write/references/writing-panel.md`。中文规则在 `sv-write/references/humanize/zh.md`。
 
