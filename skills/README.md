@@ -32,7 +32,7 @@ Claude Code 和 Cursor 里名字完全一样。agent 的 skill 列表里只有 1
 | [`sv-litreview`](sv-litreview/SKILL.md) | `-survey` `-map` | 综述级文献调研；已读文献地图 |
 | [`sv-proposal`](sv-proposal/SKILL.md) | `-kaiti` `-grant` `-statement` | 开题报告、基金申请、研究陈述 |
 | [`sv-experiment`](sv-experiment/SKILL.md) | `-freeze` `-prereg` `-runs` `-numbers` `-replication` | 冻结输入、预注册确证性分析（git 可审计）、运行日志、可追溯数字、复现包 |
-| [`sv-write`](sv-write/SKILL.md) | `-skeleton` `-intro` `-section` `-polish` `-translate` `-critique` `-humanize-paper` `-humanize-zh` `-humanize-report` `-humanize-slides` `-humanize-letter` `-humanize-audit` `-panel` `-style-mine` `-style-apply` | 一切与文字有关的事：搭骨架、起草、润色、中译英、只挑毛病、中英去 AI 味、三路合稿、期刊风格 |
+| [`sv-write`](sv-write/SKILL.md) | `-skeleton` `-intro` `-section` `-polish` `-translate` `-critique` `-check` `-humanize-paper` `-humanize-zh` `-humanize-report` `-humanize-slides` `-humanize-letter` `-humanize-audit` `-panel` `-style-mine` `-style-apply` | 一切与文字有关的事：搭骨架、起草、润色、中译英、只挑毛病、按项目自己的写作规则检查、中英去 AI 味、三路合稿、期刊风格 |
 | [`sv-figure`](sv-figure/SKILL.md) | `-design` `-drawio` `-plot` `-tikz` `-html` `-poster` `-explain` | 各种图：设计建议、draw.io 重建、代码画图、TikZ、HTML、海报、讲解图 |
 | [`sv-review`](sv-review/SKILL.md) | `-once` `-loop` | 只读的投稿前终审；有轮数上限的多轮检查 |
 | [`sv-feedback`](sv-feedback/SKILL.md) | `-revise` `-guidance` `-rebuttal` | 意见逐条修改并核实、专家指导记录、rebuttal 规划 |

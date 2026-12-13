@@ -6,6 +6,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- `sv-write-check`: checks one draft against the project's own writing
+  rules. The rule files come from a new `writing:` block in `research.yaml`
+  (`rules` for every draft, `by_path` per draft path, `checks` as shell
+  commands, `record` for where new rules go). Mechanical checks run first;
+  then a fresh reviewer subagent that sees only the rules, the draft and its
+  sources returns findings, each naming the rule it breaks and its dated
+  source, plus rule conflicts and candidate rules. Only the fixes the user
+  picks are applied. Routed from `sv-write`; added to the "Review before
+  sending" recipe. Generalised from the vault skill `write-check` in the
+  Hanzhong Liu research vault (2026-12-13).
+
 ### Changed
 - `sv-help` has two modes. A which-skill or map question still gets names,
   a recipe, one example prompt, and a link. A task now gets a plan table

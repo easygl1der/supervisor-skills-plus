@@ -22,7 +22,8 @@ auto-selected.
 Prose to write, or language to finish, routes to `sv-write-panel`. That
 panel loads the drafter and the reviewers. Route to one other row only
 when the user named that sub-command, or asked for that one job alone:
-a skeleton, a critique with no rewrite, an audit, a style mine, or a
+a skeleton, a critique with no rewrite, a check against the project's
+rules, an audit, a style mine, or a
 style apply. If two of those rows fit equally, ask one question that
 names them.
 
@@ -38,6 +39,7 @@ names them.
 | polish, fix the wording, smooth this, is this claim too strong | `sv-write-polish` |
 | translate my Chinese draft, rewrite Chinese-English | `sv-write-translate` |
 | what is wrong with this draft, critique, do not edit | `sv-write-critique` |
+| check the draft against my own rules, the advisor's rules, the project's writing standard | `sv-write-check` |
 | remove AI tone from a paper or thesis chapter | `sv-write-humanize-paper` |
 | remove AI tone from a weekly report, progress or technical report | `sv-write-humanize-report` |
 | remove AI tone from slides or a Beamer deck | `sv-write-humanize-slides` |

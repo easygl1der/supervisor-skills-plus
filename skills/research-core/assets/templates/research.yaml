@@ -48,6 +48,12 @@ style:
   dynamic_skill: ""                  # output folder of sv-write-style-mine
   overlays: []                       # e.g. [no-semicolons-no-dashes]
 
+writing:                             # read by sv-write-check; the project's own writing rules
+  rules: []                          # files loaded for every draft, e.g. [docs/writing-standard.md]
+  by_path: []                        # e.g. [{path: "reports/weekly/**", rules: [docs/writing-standards/weekly-report.md]}]
+  checks: []                         # shell commands, {file} = the draft, e.g. ["rg -n '。' {file}"]
+  record: ""                         # file that says where a new rule goes and how its source is written
+
 figures:
   icon_libs: []                      # local icon library paths; see sv-figure-drawio
 

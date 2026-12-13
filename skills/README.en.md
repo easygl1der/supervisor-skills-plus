@@ -40,7 +40,7 @@ precision does not crowd the list.
 | [`sv-litreview`](sv-litreview/SKILL.md) | `-survey` `-map` | Survey-grade literature review; map of what you have read |
 | [`sv-proposal`](sv-proposal/SKILL.md) | `-kaiti` `-grant` `-statement` | Thesis proposal, grant application, research statement |
 | [`sv-experiment`](sv-experiment/SKILL.md) | `-freeze` `-prereg` `-runs` `-numbers` `-replication` | Frozen inputs, pre-registered confirmatory analyses with a git audit, runs log, traceable numbers, replication artifact |
-| [`sv-write`](sv-write/SKILL.md) | `-skeleton` `-intro` `-section` `-polish` `-translate` `-critique` `-humanize-paper` `-humanize-zh` `-humanize-report` `-humanize-slides` `-humanize-letter` `-humanize-audit` `-panel` `-style-mine` `-style-apply` | Everything about prose: plan, draft, polish, translate, critique, de-AI in English or Chinese, a three-reviewer panel, venue style |
+| [`sv-write`](sv-write/SKILL.md) | `-skeleton` `-intro` `-section` `-polish` `-translate` `-critique` `-check` `-humanize-paper` `-humanize-zh` `-humanize-report` `-humanize-slides` `-humanize-letter` `-humanize-audit` `-panel` `-style-mine` `-style-apply` | Everything about prose: plan, draft, polish, translate, critique, de-AI in English or Chinese, a three-reviewer panel, venue style |
 | [`sv-figure`](sv-figure/SKILL.md) | `-design` `-drawio` `-plot` `-tikz` `-html` `-poster` `-explain` | Every kind of figure, from design advice to draw.io reconstruction and code plots |
 | [`sv-review`](sv-review/SKILL.md) | `-once` `-loop` | Read-only pre-submission audit; bounded multi-round check |
 | [`sv-feedback`](sv-feedback/SKILL.md) | `-revise` `-guidance` `-rebuttal` | Tracked revisions from comments, expert guidance records, rebuttal plans |
