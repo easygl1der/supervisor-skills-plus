@@ -56,10 +56,10 @@ PROOF_FOLLOW_RE = re.compile(
     r"^\s*(?:%[^\n]*\n\s*)*(?:\\begin\{proof\}|\\leanproved\{|\\unproven\{)",
     re.DOTALL,
 )
-UNPROVEN_RE = re.compile(r"\\unproven\{[^{}]*\}", re.DOTALL)
+UNPROVEN_RE = re.compile(r"\\unproven\{(?:[^{}]|\{[^{}]*\})*\}", re.DOTALL)
 BANNED_HANDWAVE_RE = re.compile(
     r"\b(?:clearly|trivially|obviously|it is easy to see|by a similar argument|"
-    r"similarly|left to the reader|routine verification|standard argument)\b",
+    r"similarly|left to the reader|routine verification|standard arguments?)\b",
     re.IGNORECASE,
 )
 

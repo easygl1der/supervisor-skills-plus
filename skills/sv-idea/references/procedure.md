@@ -47,8 +47,8 @@ writing begins.
   Use `sv-write-intro`, `sv-write-skeleton`, or
   `sv-write-skeleton` (benchmark route) instead.
 - The user explicitly wants brainstorming of new ideas from scratch.
-  Use plain conversation; see handbook 2.3 for a disruptive-innovation
-  playbook.
+  Route to `sv-idea-brainstorm` (5-lens structural gaps, Abstraction
+  Ladder, and 6 reformulation operators; see handbook 2.3 for background).
 - The user asks for review of an existing manuscript. Use
   `sv-review-once`.
 - The user asks to evaluate a benchmark contribution specifically.

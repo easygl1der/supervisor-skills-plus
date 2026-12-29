@@ -61,18 +61,25 @@ Follow the five-stage Lean 4 formalization rhythm (adapted from
    exact proof state, split it with `sorry2lemma`, or search Mathlib again
    for a higher-level abstraction instead of brute-forcing tactics.
 
-## 3. Mathlib lookup before coding (LeanExplore and Loogle)
+## 3. Mathlib and open-source causal/stats lookup before coding (Reuse Before Build)
 
-Never guess Mathlib declaration names or module paths from memory:
+Never formalize a standard statistics or causal inference theorem from
+scratch before checking existing open-source Lean 4 libraries:
 
+- **Reuse-before-build open-source Lean 4 catalog (verified 2026-12):**
+  - `Jiyuan-Tan/CausalSmith` (`Causalean`, Apache 2.0, prebuilt `.tar.zst` `.olean` cache): `0-sorry` Aronow-Samii exposure-mapping interference HT/variance/Stein CLT, Li-Ding (2017) finite-population CLT, Stein bounded-degree dependency-graph CLT, `EdgeVarianceBound` (`var_edge_sum_le`), Sävje Hájek, U-statistics, and sample splitting.
+  - `StatLean/Stat-Lean` (Apache 2.0, aligned to Peng Ding 2024): `0-sorry` Neyman, Fisher, RegressionAdjustment, VarianceEstimator, HorvitzThompson, AIPW, Lasso, EValue, ManskiBounds, and Rosenbaum sensitivity.
+  - `kajitetsuya/lean-econometrics` (Lean `v4.37.1`, matches AXLE): `0-sorry` HorvitzThompson, ExposureVariance, ExposureContrastVariance, SaturationSpillover, SharpNull, and PeerEffects.
+  - `Lean-MoDS/StatsMLlib` (152 modules): Hanson-Wright, Efron-Stein, McDiarmid, Bernstein, Courant-Fischer, matrix perturbation, and Eckart-Young-Mirsky.
+- **Free cloud multi-backend pool:** Use AXLE (`lean-4.37.1`, 10 anonymous / keyed concurrent, 15-min timeout) for fast pure-Mathlib single-file checks (`~0.3-0.8s`); use Modal free tier (`$30/mo` credits) or HF Spaces free CPU Basic running `kimina-lean-server` (`KIMINA_LEAN_URL`) when proofs need pre-baked `Causalean` / `Stat-Lean` imports; use GitHub Actions (`lake exe cache get`) for multi-file CI.
 - **Semantic and hybrid search:** Query **LeanExplore MCP**
   (`https://www.leanexplore.com/mcp`, free, keyless) for natural-language
   concepts, definitions, and theorem names across Mathlib, Batteries, and Std.
 - **Type-pattern search:** Query **Loogle** (`https://loogle.lean-lang.org/json?q=...`)
   when you know the target type signature (e.g., `Finset.sum`, `Measure`,
   `SubGaussian`).
-- Record verified Mathlib declaration names in the proof's Obligation
-  Ledger with `source-status: checked-now`.
+- Record verified Mathlib or upstream library declaration names in the
+  proof's Obligation Ledger with `source-status: checked-now`.
 
 ## 4. Signature locking and strict `sorry` rejection
 

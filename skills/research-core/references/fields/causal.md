@@ -284,6 +284,58 @@ method block states, in this order:
 - Owner: sv-idea-evaluate, sv-experiment-prereg, sv-review-once
 - Src: lit:ding2024; lit:rubin2008; user:2026-12-29
 
+### CI-10 Dual-track refutation and sensitivity battery
+- [ ] Check: Observational causal claims run at least two refutation branches
+  (placebo/negative control plus sensitivity analysis such as Rosenbaum
+  $\Gamma$, `sensemakr` partial $R^2$, Oster $\delta$, or Manski bounds);
+  design-based/network claims run dual refuters (noisy-covariate/$K/N$ stress,
+  exposure-misspecification/hidden-edge check, and Able-to-Fail mutation).
+- Why: Point estimates and nominal SEs pass even when identification or
+  coding breaks; active refutation separates useful approximations from
+  misleading ones.
+- Status: candidate
+- Scope: field:ci
+- Owner: sv-experiment-prereg, sv-experiment-runs, sv-review-once
+- Src: lit:rosenbaum2002; lit:cinelli2020; user:2026-12-30
+
+### CI-11 Exposure-mapping split and four-topology interference stress
+- [ ] Check: Network interference papers separate the exposure mapping
+  definition from the structural interference assumption (Sävje 2024) and
+  stress-test estimators across at least four graph families (sparse ER,
+  compact-block SBM, triadic-closure ER+TC, and star/hub graphs) rather than
+  only sparse ER.
+- Why: Sparse ER graphs drive common-friend counts $N_{ij}\to 0$ and hide
+  triangle-count variance $\sum_k t_k^2$ and truncated-kernel failures.
+- Status: candidate
+- Scope: field:ci
+- Owner: sv-idea-evaluate, sv-experiment-feasibility, sv-review-once
+- Src: lit:savje2024; lit:leung2022; user:2026-12-30
+
+### CI-12 Studentized randomization inference and non-sharp null guard
+- [ ] Check: Randomization tests used to test a weak null (zero average
+  effect under heterogeneous effects) use a studentized test statistic rather
+  than raw difference-in-means when arm sizes are unequal, and network
+  randomization tests for non-sharp nulls restrict permutations to valid
+  conditioning sets (biclique / focal-unit conditioning).
+- Why: Unstudentized FRT under unequal arms and heterogeneous effects inflates
+  Type-I error well above nominal $\alpha$.
+- Status: candidate
+- Scope: field:ci
+- Owner: sv-prove-audit, sv-experiment-prereg, sv-review-once
+- Src: lit:wuding2021; lit:puelz2022; user:2026-12-30
+
+### CI-13 Overlap, effective sample size, and HonestDiD pre-trend guard
+- [ ] Check: IPW/Hájek/AIPW studies report minimum propensity or exposure
+  probability, Kish effective sample size (ESS), and trimming sensitivity;
+  event-study / DiD designs report HonestDiD smoothness or relative-magnitude
+  sensitivity rather than relying on insignificant pre-trend p-values.
+- Why: Extreme inverse-probability weights collapse finite-sample coverage
+  and low-power pre-trend tests do not establish parallel trends.
+- Status: candidate
+- Scope: field:ci
+- Owner: sv-experiment-runs, sv-experiment-numbers, sv-review-once
+- Src: lit:crump2009; lit:rambachan2023; user:2026-12-30
+
 ## Known disagreements
 - Meaning of "identification": in applied economics it often means a
   credible research design for a causal effect; in econometric theory it
@@ -311,3 +363,7 @@ method block states, in this order:
 - 0.3 (2026-12-29): added JASA/AoS/JRSS-B design-based finite-population
   and network interference rules (Rubin outcome-blinding, randomization vs.
   clustering warning, Peng Ding 2024 notation), plus CI-08 and CI-09.
+- 0.4 (2026-12-30): added causal verification side-branch rules CI-10 to CI-13
+  (dual-track refutation & sensitivity battery, Sävje exposure split + 4-topology
+  interference stress, studentized FRT / biclique non-sharp null guard, and
+  overlap/ESS/Crump + HonestDiD pre-trend guard).

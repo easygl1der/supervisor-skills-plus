@@ -30,7 +30,7 @@ BANNED_PHRASES = [
     r"\bsimilarly\b",
     r"\bleft to the reader\b",
     r"\broutine verification\b",
-    r"\bstandard argument\b",
+    r"\bstandard arguments?\b",
     r"\bwithout loss of generality\b",
     r"\bstraightforward to check\b",
 ]
@@ -44,7 +44,7 @@ PROOF_FOLLOW_RE = re.compile(
     r"^\s*(?:%[^\n]*\n\s*)*(?:\\begin\{proof\}|\\leanproved\{|\\unproven\{)",
     re.DOTALL,
 )
-UNPROVEN_RE = re.compile(r"\\unproven\{[^{}]*\}", re.DOTALL)
+UNPROVEN_RE = re.compile(r"\\unproven\{(?:[^{}]|\{[^{}]*\})*\}", re.DOTALL)
 UNVERIFIED_RE = re.compile(r"\bunverified-source\b", re.IGNORECASE)
 BLOCKED_RE = re.compile(r"\bBLOCKED\b")
 VERIFIED_CLAIM_RE = re.compile(
@@ -109,8 +109,7 @@ def scan_proof_md(path: Path) -> dict[str, list[dict[str, object]]]:
         # Check hedge phrases outside \unproven{}
         sanitized = UNPROVEN_RE.sub("", line)
         if not line.strip().startswith("|") and not line.strip().startswith("#"):
-            hm = BANNED_RE.search(sanitized)
-            if hm:
+            for hm in BANNED_RE.finditer(sanitized):
                 candidates.append(
                     {
                         "code": "CANDIDATE",
@@ -183,8 +182,7 @@ def scan_tex(path: Path) -> dict[str, list[dict[str, object]]]:
         body = UNPROVEN_RE.sub("", pm.group(1))
         base_line = text[: pm.start()].count("\n") + 1
         for offset, line in enumerate(body.splitlines()):
-            hm = BANNED_RE.search(line)
-            if hm:
+            for hm in BANNED_RE.finditer(line):
                 errors.append(
                     {
                         "code": "STRUCTURAL-INCOMPLETE",

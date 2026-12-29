@@ -26,6 +26,12 @@ The canonical count is at most two fatal flaws per idea. If the list
 exceeds two, the idea's direction itself is wrong and a pivot is
 required.
 
+**Step 0 (Negative-Results Firewall):** Before evaluating F1-F10, scan the
+project's `knowledge/NEGATIVE-RESULTS.md` (if present). Any idea whose core
+mechanism collides with a previously verified counterexample or breakdown
+boundary must either cite an explicit escape mechanism or be flagged
+immediately before spending proof or simulation effort.
+
 ## 2. Ten canonical fatal flaws
 
 ### F1: No novelty versus the closest prior work

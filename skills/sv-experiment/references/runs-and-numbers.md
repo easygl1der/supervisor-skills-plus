@@ -113,7 +113,6 @@ through `sv-supervisor-records` (replace the row; never append a second value).
 [src: note:n08§5#17] (confirmed)
 
 ## 5. State files over dashboards
-6. Exploration tree and dead-end provenance
 
 The authoritative state of labels, reviews and queues is a file that can be
 diffed: a database export, a state JSON, a TSV in git. A web UI or dashboard

@@ -158,11 +158,18 @@ def _verify_axle_once(
     )
 
     # Strict gate: AXLE `check` can return okay=True on sorry while listing it
-    # in failed_declarations or warnings. Require okay AND no failed_declarations
-    # AND no lean errors AND no red axioms/sorry.
+    # in failed_declarations or warnings. Require okay AND no lean errors AND
+    # no red axioms/sorry. When --allow-paperlib-axioms is set and the proof
+    # lands in the Yellow zone (custom cited axioms only, no sorryAx/errors),
+    # allow AXLE's custom-axiom failed_declarations entry.
+    yellow_allowed = (
+        allow_paperlib_axioms
+        and axiom_report["zone"] == "yellow"
+        and not lean_errors
+    )
     strict_ok = (
         bool(res.get("okay"))
-        and not failed_decls
+        and (not failed_decls or yellow_allowed)
         and not lean_errors
         and axiom_report["zone"] != "red"
     )
