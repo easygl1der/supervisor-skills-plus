@@ -9,6 +9,7 @@
 - When NOT to use this skill
 - Core procedure
 - Integrity gate
+- Multi-agent dispatching convention (A3)
 - Records and experiments
 - Output format
 
@@ -166,6 +167,25 @@ should fix the violation or consult an advisor before
 continuing. Because most bullets are [user-attest], the skill's
 effective value is the reminder at session start, not a runtime
 block.
+
+## Multi-agent dispatching convention (A3)
+
+To preserve user attention and avoid cross-contamination across parallel
+research threads [src: user:2026-12-29] (confirmed):
+
+- **Early divergent exploration (A/B/C):** Dispatch isolated subagents in
+  parallel to explore competing directions, proofs, or designs and write
+  structured Obsidian comparison documents for human review. Subagents write
+  only their own new files and report back; the main thread compares and
+  synthesizes.
+- **Post-decision major branches:** Once a direction is selected, move each
+  major independent workstream (e.g., theory derivation vs. simulation
+  harness vs. literature map) into its own dedicated side chat rather than
+  cramming unrelated threads into one long conversation.
+- **Active parallelism cap (`<= 2-3`):** Keep at most 2 to 3 active parallel
+  research threads or subagent branches running simultaneously so the human
+  owner can genuinely review outputs, verify claims, and maintain decision
+  ownership.
 
 ## Records and experiments
 

@@ -35,3 +35,17 @@ The procedure is in `sv-supervisor-records`. Layout of a project's `docs/`:
   entry wins. [src: arc:04-comms/past-chat-group/SUMMARY.md] (candidate)
 - Meeting transcripts or verbatim notes are the record; tool-generated
   summaries are not. [src: note:n08§5#38] (candidate)
+
+## Micro-decision ledger vs. ADRs
+- Heavy architectural forks (source of truth, design pivots, gold-set
+  freezes) belong in `docs/adr/NNNN-*.md`.
+- Everyday research micro-decisions (seed counts, baseline swaps, claim
+  hedging, scope adjustments) append one line to `docs/decisions.md`
+  (`assets/templates/decisions-ledger.md`) with an explicit ownership tag:
+  `- YYYY-MM-DD | Decision: <chosen>, rejected <alternative> (you decided | AI decided | you decided, AI proposed)`.
+  [src: guide:DUCK/core@79b0716] (candidate)
+- Append-only logs (`docs/decisions.md`, `docs/notebook.md`, `docs/runs.md`,
+  `LOG.md`) must never be overwritten via whole-file `Write` or shell
+  redirection (`>`, `>>`, `tee`, `sed -i`); optional enforcement lives in
+  `sv-supervisor/scripts/sv_guard.py --mode append-only`.
+  [src: guide:DUCK/core@79b0716] (candidate)

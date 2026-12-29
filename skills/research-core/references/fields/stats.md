@@ -2,7 +2,7 @@
 
 Code: ST
 Status: partial
-Version: 0.2 (2026-10-16)
+Version: 0.3 (2026-12-29)
 Scope: methodological and applied statistics papers (new estimators, tests,
 inference procedures, simulation studies). Current rules come from
 econometric-statistics and AI-statistics guides; core statistics journals are
@@ -42,7 +42,13 @@ agree.
    - `AISTATS-Skills/skills/aistats-writing-style/SKILL.md`
    - `AISTATS-Skills/skills/aistats-experiments/SKILL.md`
    - `AISTATS-Skills/skills/aistats-related-work/SKILL.md`
-2. No exemplar papers from the user's target journals yet.
+2. `gyf9712/stat-theory-skills` @ `018420f` (v1.21.0), MIT License,
+   Copyright (c) 2026 gyf9712. Used for paper-type track split, literature
+   anchoring, T1-T4 assumption audit, `[Data | Framework | Regime]`
+   relaxation pathways, and `T`/`E`/`TL` bound/rate simulation verification
+   (rewritten in our own words).
+3. No exemplar papers from JASA/AoS/JRSS-B style-mined yet; finite-population
+   design-based statistics conventions remain candidate until evidenced.
 
 ## Paper types
 - New estimator: identifying moment or objective, consistency and limiting
@@ -54,6 +60,18 @@ agree.
 - Computational or algorithmic: same target as the slower method, plus the
   complexity or scalability gain, numerical accuracy and timing.
   [src: guide:AJS/jbes-identification-strategy@932eb23] (candidate)
+- Track gate before theory design (`sv-prove-design`): commit explicitly to
+  `THEORY` (theorem + upper/lower bounds), `METHODOLOGY` (estimator +
+  guarantees + finite-sample study), or `APPLICATION` (empirical insight +
+  assumption audit), and anchor to field Theoretical Inertia (`INCREMENTAL`
+  / `LATERAL` / `DISRUPTIVE`) before fixing assumptions.
+  [src: guide:STS/theory-design@018420f] (candidate)
+- Finite-population and design-based statistics (JASA / AoS / JRSS-B style):
+  distinguish superpopulation i.i.d. asymptotics from finite-population
+  randomization asymptotics; state clearly which distribution (sampling,
+  assignment, or both) drives expectations, variance, and CLT limits, and
+  note conservative Neyman-type variance bounds when individual treatment
+  effects are heterogeneous. [src: lit:ding2024; guide:STS/theory-design@018420f] (candidate)
 
 ## Typical structure
 - Introduction: problem, where existing methods fall short, the
@@ -255,6 +273,41 @@ method block states, in this order:
 - Owner: sv-quickread-card, sv-study
 - Src: guide:AJS/joe-identification-strategy@932eb23; guide:AJS/joe-data-analysis@932eb23
 
+### ST-10 Bound and rate match level (`T` / `E` / `TL`) satisfied
+- [ ] Check: Every theoretical rate or bound checked by simulation declares
+  its required match level (`T`, `E`, or `TL`) in the Claim Evidence Ledger,
+  uses a multi-arm grid for `T` (never raw RMSE at one $n$ for $O_P$),
+  uses simultaneous one-sided limits with zero tolerance band for `E`, and
+  provides a Bound Anatomy with isolation devices for `TL`.
+- Why: Informal RMSE plots cannot falsify or confirm multi-term bounds or
+  rate exponents.
+- Status: candidate
+- Scope: field:st
+- Owner: sv-experiment, sv-prove-audit, sv-review-once
+- Src: guide:STS/theory-simulation@018420f; guide:STS/term-level-bound-verification@018420f
+
+### ST-11 Simulation forensic flags cleared and mismatches triaged
+- [ ] Check: No unresolved `SELECTION_RISK`, `TUNING_GAP`, or `COMP_GAP`
+  flags remain, and any `CONTRADICTED` claim completes the 7-step triage
+  protocol (including a fresh-seed re-run) before editing code or theory.
+- Why: Post-hoc DGP selection or oracle-vs-empirical tuning gaps invalidate
+  claimed simulation support.
+- Status: candidate
+- Scope: field:st
+- Owner: sv-experiment, sv-review-once
+- Src: guide:STS/theory-simulation@018420f
+
+### ST-12 Load-bearing assumptions audited via T1-T4 and relaxation tags
+- [ ] Check: Critical-chain assumptions pass the T1-T4 load-bearing audit
+  and are checked against `[Data | Framework | Regime]` relaxation pathways
+  when referees could challenge assumption strength.
+- Why: Assumptions that pre-empt the claimed central difficulty trigger
+  first-round rejection at AoS, JASA, and JRSS-B.
+- Status: candidate
+- Scope: field:st
+- Owner: sv-prove-audit, sv-prove-sharpen, sv-review-once
+- Src: guide:STS/assumption-loadbearing-audit@018420f; guide:STS/relaxation-pathways@018420f
+
 ## Known disagreements
 - "Identification" in econometrics guides means a one-to-one map from the
   data distribution to the parameter and is a named section; core
@@ -284,3 +337,5 @@ method block states, in this order:
 - 0.2 (2026-10-16): candidate rules from AJS @932eb23 (Econometrica, Journal
   of Econometrics, JBES, AISTATS skills); method block for quick reads;
   ST-01 to ST-09.
+- 0.3 (2026-12-29): added paper-type track split, finite-population
+  design-based notes, and ST-10 to ST-12 from `stat-theory-skills@018420f`.

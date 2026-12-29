@@ -2,6 +2,7 @@
 
 ## Contents
 1. The claim ledger
+1b. Theoretical and simulation claim evidence ledger (`T` / `E` / `TL`)
 2. Numbers
 3. Scope and hedging
 4. Novelty and causality
@@ -20,6 +21,26 @@ Without a ledger, fluent prose arrives first and the numbers and scope are
 patched in later, if at all. In the evidence project an agreement value
 entered the text from a reference image and was never traced to data.
 [src: note:n07§A.1; arc:msr:393f596; arc:01-checklist/FINAL-CHECKLIST-2026-10-02.md B1] (confirmed)
+
+## 1b. Theoretical and simulation claim evidence ledger (`T` / `E` / `TL`)
+
+Empirical claims use the standard ledger above; theoretical rate, bound, and
+identity claims checked by Monte Carlo simulation use the second block of
+`assets/templates/claim-ledger.md` and the full rules in
+`sv-prove/references/bound-verification.md` [src: guide:STS/theory-simulation@018420f] (candidate):
+
+- Declare `required_level` in `{T, E, TL}` before running (`T` = asymptotic
+  trend $O_P/\Theta$ across a multi-arm grid; `E` = explicit single-constant
+  envelope $L \le C r_n$; `TL` = term-level decomposition with Bound Anatomy
+  and isolation devices).
+- Assign one terminal state from `PLANNED`, `YES[strong]`, `YES[weak]`,
+  `PARTIAL[codes]`, `NO`, `CONTRADICTED[code]`, `HYPOTHESIS-ONLY`.
+- Two-axis scoring (Coverage vs. Evidentiary Strength): an experiment that
+  fails any adequacy dimension (precision, stress coverage, comparator,
+  grid, reporting) caps at `PARTIAL[code]`, never `YES[*]`.
+- Explicit inequalities (`E` / `TL`) have **no tolerance band**: test the
+  simultaneous one-sided upper confidence limit $\hat L + z \cdot \mathrm{MCSE} \le \mathrm{RHS}$
+  directly against zero. Rates and ratios use a pre-declared tolerance factor.
 
 ## 2. Numbers
 

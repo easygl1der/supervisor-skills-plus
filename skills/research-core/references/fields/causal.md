@@ -2,7 +2,7 @@
 
 Code: CI
 Status: partial
-Version: 0.2 (2026-10-16)
+Version: 0.3 (2026-12-29)
 Scope: causal inference methods and applied causal studies (identification
 arguments, design-based estimators, sensitivity analysis). Current rules lean
 on econometrics-journal guides; statistics and epidemiology conventions are
@@ -36,7 +36,13 @@ apply, including the rule that causal language needs a causal design
    - `Journal-of-Econometrics-Skills/skills/joe-data-analysis/SKILL.md`
    - `Journal-of-Business-and-Economic-Statistics-Skills/skills/jbes-identification-strategy/SKILL.md`
    - `Journal-of-Business-and-Economic-Statistics-Skills/skills/jbes-literature-positioning/SKILL.md`
-2. No exemplar papers from the user's target venues yet.
+2. `gyf9712/stat-theory-skills` @ `018420f` (v1.21.0), MIT License,
+   Copyright (c) 2026 gyf9712 (T2/T3 assumption audit, nuisance-rate grids,
+   relaxation pathways, rewritten).
+3. Design-based finite-population causal inference conventions (JASA / AoS /
+   JRSS-B): Rubin (2008) outcome-blinding design principle, Peng Ding (2024)
+   *A First Course in Causal Inference* notation baseline, and clean-room
+   design-audit ideas (no text or code copied from CC BY-SA sources).
 
 ## Paper types
 - Identification or estimator paper: the contribution is a new
@@ -151,6 +157,37 @@ method block states, in this order:
   from one master script, environment pinned.
   [src: guide:AJS/ecta-replication-package@932eb23] (candidate)
 
+### Design-based finite-population and network causal inference (JASA / AoS / JRSS-B)
+- **Randomization distribution first:** State the exact assignment mechanism
+  $P(\mathbf{Z} = \mathbf{z})$ (CRE, SRE, rerandomization, cluster-RCT,
+  two-stage or graph-cluster randomization) and align potential-outcome
+  notation to Peng Ding (2024) without inventing ungrounded network symbols.
+  [src: lit:ding2024; user:2026-12-29] (candidate)
+- **Rubin (2008) outcome-blinding audit:** Inspect assignment vectors
+  $\mathbf{Z}$, network adjacency $A$, exposure distribution
+  $D_i = f_i(\mathbf{Z}, A)$, covariate balance, and missingness patterns
+  strictly blind to observed treated outcomes $Y_i^{\text{obs}}$ during
+  design and pre-registration. [src: lit:rubin2008] (candidate)
+- **Post-treatment bad-control guard:** Never adjust for post-assignment
+  covariates $X_i(\mathbf{Z})$ in regression adjustment (e.g., Lin 2013
+  interacted OLS); verify every covariate is measured strictly prior to
+  assignment. [src: lit:ding2024] (candidate)
+- **Interference randomization-vs-clustering warning:** Under spillover or
+  network interference, **do not lazily cluster standard errors at a higher
+  level and pretend interference is handled**. Clustering standard errors
+  changes only variance estimation; spillover biases the contrast and
+  estimand itself. Specify an interference-aware estimand, an explicit
+  exposure mapping $d_i = f_i(\mathbf{Z}, A)$ (with misspecification risk
+  stated), and verify exposure positivity $\pi_i(d) = P(f_i(\mathbf{Z}, A)=d) > 0$
+  via Monte Carlo draws from the true randomization distribution.
+  [src: lit:ding2024; user:2026-12-29] (candidate)
+- **Relaxation pathways for causal theory (`sv-prove-sharpen`):** Prioritize
+  high-value causal relaxations (`i.i.d. -> Clustered/Panel/Network`,
+  `Parametric -> Semiparametric orthogonal scores / DML`,
+  `Sub-Gaussian -> Small-ball / Heavy-tailed`,
+  `Correct specification -> Misspecification / Lin 2013 design-based`).
+  [src: guide:STS/relaxation-pathways@018420f] (candidate)
+
 ## Checklist additions
 
 ### CI-01 Estimand defined before estimator
@@ -222,6 +259,31 @@ method block states, in this order:
 - Owner: sv-quickread-card, sv-study
 - Src: guide:AJS/ecta-identification@932eb23; guide:AJS/joe-identification-strategy@932eb23
 
+### CI-08 Identifying and nuisance-rate assumptions audited via T2/T3
+- [ ] Check: Identifying and nuisance-rate assumptions pass `T2`/`T3`
+  (neither oracle nuisance rate nor strict overlap is assumed away when the
+  paper sells weak overlap or slow nuisances), and nuisance-rate simulations
+  span both sides of the theoretical threshold $n^{-a}$.
+- Why: Assuming away the central causal bottleneck makes the theoretical
+  guarantee vacuous for referees.
+- Status: candidate
+- Scope: field:ci
+- Owner: sv-prove-audit, sv-experiment, sv-review-once
+- Src: guide:STS/assumption-loadbearing-audit@018420f; guide:STS/rate-verification-designs@018420f
+
+### CI-09 Design-based randomization, exposure positivity, and interference guard
+- [ ] Check: Experimental or network causal papers define the randomization
+  distribution $P(\mathbf{Z}=\mathbf{z})$, verify covariate balance and
+  missingness blind to observed outcomes, block post-treatment bad controls,
+  verify exposure positivity $\pi_i(d) > 0$, and never claim higher-level
+  clustered SEs fix spillover bias in the estimand.
+- Why: Spillover biases the estimand itself; clustering SEs alone leaves
+  bias unaddressed and misleads inference.
+- Status: candidate
+- Scope: field:ci
+- Owner: sv-idea-evaluate, sv-experiment-prereg, sv-review-once
+- Src: lit:ding2024; lit:rubin2008; user:2026-12-29
+
 ## Known disagreements
 - Meaning of "identification": in applied economics it often means a
   credible research design for a causal effect; in econometric theory it
@@ -246,3 +308,6 @@ method block states, in this order:
 - 0.1 (2026-10-13): stub created.
 - 0.2 (2026-10-16): candidate rules from AJS @932eb23 (Econometrica, Journal
   of Econometrics, JBES skills); method block for quick reads; CI-01 to CI-07.
+- 0.3 (2026-12-29): added JASA/AoS/JRSS-B design-based finite-population
+  and network interference rules (Rubin outcome-blinding, randomization vs.
+  clustering warning, Peng Ding 2024 notation), plus CI-08 and CI-09.

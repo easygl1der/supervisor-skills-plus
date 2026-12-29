@@ -2,7 +2,7 @@
 
 Code: MT
 Status: partial
-Version: 0.1 (2026-10-13)
+Version: 0.2 (2026-12-29)
 Scope: papers whose main contribution is a theorem and its proof, and the
 mathematical parts (definitions, statements, proofs, notation) of papers in
 other fields. Expository and survey papers are not covered yet.
@@ -30,6 +30,11 @@ upstream notation rules. Core rules are not repeated here.
    `skills/sv-review-once/references/latex-rules.md`,
    `skills/sv-write-section/references/verification-checklist.md`.
 6. Gap analysis of upstream for mathematics: `notes/01-upstream-map.md` §5.2.
+7. `morankor/theorist-toolbox` @ `d074468` (arXiv:2606.22337, MIT) and
+   `eth-sri/proof-council` @ `1fcd5e5` (MIT): AlphaProof five-stage proof
+   drafting, K-round critic reset, Forced-Fresh Promotion, Compute Node
+   falsification, and post-approval 6-layer readability pass (wired through
+   `sv-prove`).
 
 ## Paper types
 - Theorem paper: the contribution is a result together with its proof
@@ -128,6 +133,13 @@ Other figure conventions for mathematics papers are Unknown.
 - Compile the paper before reporting it done, or state why compilation
   could not run and give the exact command.
   [src: skill:paper] (confirmed)
+- Run major theorem proofs through the `sv-prove` pipeline: AlphaProof
+  five-stage drafting (`sv-prove-draft`), adversarial audit with K-round
+  critic reset, Forced-Fresh Promotion, Compute Node falsification, and
+  optional cloud Lean 4 verification (`sv-prove-audit`), structured repair
+  (`sv-prove-repair`), and post-approval 6-layer exposition polish
+  (`sv-prove-readability`).
+  [src: guide:TTB/math-proof@d074468; guide:PC/ac_workflow@1fcd5e5] (candidate)
 
 ### LaTeX and notation conventions
 - Packages by default: `amsmath`, `amsthm`, `amssymb`, `mathtools`,
@@ -231,6 +243,19 @@ Other figure conventions for mathematics papers are Unknown.
 - Owner: sv-review-loop
 - Src: skill:paper
 
+### MT-10 Lean statement-match and axiom audit
+- [ ] Check: When claiming Lean 4 formal verification, verify via
+  `verify_proof` (or equivalent kernel check) that the formal statement
+  matches the informal theorem in hypotheses, quantifiers, and bounds, with
+  zero live `sorry` and `#print axioms` audited against the PaperLib Axiom
+  Ledger (Green = standard 3 axioms only).
+- Why: A compiling Lean file that weakens the theorem signature or depends
+  on `sorryAx` or untagged axioms does not verify the paper's theorem.
+- Status: candidate
+- Scope: field:mt
+- Owner: sv-prove-audit, sv-review-once
+- Src: guide:TTB/paper-reviewer@d074468
+
 ## Known disagreements
 - Math delimiters: the owner's `paper` skill uses `\(...\)` and `\[...\]`
   in `.tex`, while upstream sv-write-section prose delivery uses `$...$` and
@@ -258,3 +283,6 @@ Other figure conventions for mathematics papers are Unknown.
 - 0.1 (2026-10-13): created from the owner's paper, style, proof-review,
   theorem-search and formalization skills, sv-write-style-mine general rules and
   upstream notation rules.
+- 0.2 (2026-12-29): wired `sv-prove` pipeline and added MT-10 (Lean
+  statement-match and axiom audit) from `theorist-toolbox@d074468` and
+  `proof-council@1fcd5e5`.

@@ -41,6 +41,7 @@ Projects add a fourth layer of their own in the project repo (decisions in
 
 - To draft, polish or review text: use `sv-write-section`, `sv-write-polish`,
   `sv-review-loop` or `sv-review-once`, which load this skill themselves.
+- To design, draft, audit, repair, sharpen or polish proofs: use `sv-prove`.
 - To learn new rules from a finished project or from expert notes: use
   `sv-supervisor-harvest`, which proposes edits to this skill.
 
@@ -96,8 +97,8 @@ See: references/core/ai-collaboration.md
 | `references/fields/se.md` | evidenced (empirical SE and MSR first) |
 | `references/fields/ai-ml.md` | partial |
 | `references/fields/math.md` | partial |
-| `references/fields/stats.md` | stub |
-| `references/fields/causal.md` | stub |
+| `references/fields/stats.md` | partial |
+| `references/fields/causal.md` | partial |
 | `references/fields/_template.md` | template for a new field |
 
 See: references/fields/_template.md
@@ -134,8 +135,10 @@ not a source.
 | `references/checklists/venue-submission.md` | sv-review-once |
 | `references/checklists/integrity.md` | sv-experiment, sv-review-once, sv-review-loop |
 | `references/checklists/records.md` | sv-supervisor-records, sv-supervisor, sv-feedback-revise |
+| `references/checklists/proofs.md` | sv-prove-audit, sv-review-once, sv-review-loop |
 
 See: references/checklists/master.md
+See: references/checklists/proofs.md
 
 Running a checklist:
 
@@ -159,9 +162,9 @@ See: references/experts/README.md
 
 `assets/templates/` holds `research.yaml`, `STATUS.md`, `TODO.md`,
 `adr-0000-template.md`, `log-entry.md`, `group-meeting-log.md`, `guidance-record.md`,
-`response-table.md`, `claim-ledger.md`, `runs-log.md` and
-`data-manifest.tsv`. Copy them into a project; never edit them in place for
-one project.
+`response-table.md`, `claim-ledger.md`, `decisions-ledger.md`, `runs-log.md`
+and `data-manifest.tsv`. Copy them into a project; never edit them in place
+for one project.
 
 ## Changing this skill
 

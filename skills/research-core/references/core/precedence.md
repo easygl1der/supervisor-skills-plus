@@ -48,6 +48,7 @@ record the choice in an ADR. [src: note:n05§5.4; note:n02§11.1]
 | `venue:<url>@<date>` | Official venue page with fetch date | |
 | `user:<date>` | A decision the library owner made | `user:2026-10-12` |
 | `proj:<project>/<path>` | A file in another of the owner's project repos | |
+| `guide:<repo>/<file>@<sha>` | Published or vetted open-source research guide (rewritten in our own words) | `guide:STS/proof-audit-schema@018420f` |
 
 Archive paths that contain a person's name are cited through role-based
 aliases, resolved by `scripts/check_sources.py`:
@@ -92,8 +93,9 @@ A rule without a source goes to the profile's "Unknown" section instead.
 
 - IDs: two or three capital letters, a dash, two digits. Prefixes per file:
   `MA` master, `WR` writing, `FG` figures, `TH` threats, `DB` double-blind,
-  `AR` artifact, `VS` venue-submission, `IN` integrity, `RC` records. Field
-  additions use the field code (`SE-`, `ML-`, `MT-`, `ST-`, `CI-`).
+  `AR` artifact, `VS` venue-submission, `IN` integrity, `RC` records,
+  `PR` proofs. Field additions use the field code (`SE-`, `ML-`, `MT-`,
+  `ST-`, `CI-`).
 - `Scope`: `core`, `field:<code>`, `venue:<name>`, or `paper-type:<type>`.
 - `scripts/check_checklists.py` enforces unique IDs and the presence of
   `Check`, `Status`, `Scope`, `Owner` and `Src`.
@@ -117,4 +119,17 @@ or overwritten work, anonymity leak, claims contradicted by the paper's own
 data) from `candidate` to `confirmed`. Their `Src` ends with
 `user:2026-10-13 (promoted: ...)`. Other first-project items stay candidates
 until a second project or a published guide supports them.
+
+### Three-tier epistemic consensus tags (for rule notes and consensus cards)
+
+Checklist `Status:` stays strictly in `{confirmed, candidate, deprecated}`
+so `scripts/check_checklists.py` remains deterministic. Prose rule notes and
+consensus cards (`sv-supervisor/references/consensus-cards.md`) may carry an
+optional epistemic provenance tag [src: guide:DUCK/cards@79b0716]:
+
+- `(consensus)` / 共识: supported by three or more independent sources.
+- `(sourced)` / 有出处: supported by one or two named sources.
+- `(contested)` / 有分歧: respected authorities or venues disagree; store
+  both positions plus decision conditions and never average them. Project
+  decisions in `docs/adr/` override general guidance.
 
