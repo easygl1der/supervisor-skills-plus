@@ -125,7 +125,10 @@ metadata-level judgments only (who did what, where); never quote
 numbers or method details from search snippets. And "not found" does
 not prove novelty: report it as "no directly overlapping work retrieved
 under these keywords". With no retrieval capability, label the novelty
-judgment "unverified; literature check required".
+judgment "unverified; literature check required". Calibrate every F1
+judgment against `novelty-verdict-limits.md` (proximity is information, not
+a verdict; no named published paper means no CRITICAL F1 / ABANDON;
+combination and finding novelty count; tie-break early gates permissively).
 
 **A data-refuted core mechanism is an automatic CRITICAL.** If the
 user's own reported data or attachments already show the core mechanism
@@ -157,9 +160,14 @@ data availability, and the threats foreseeable at design time (run
 items). For a theorem paper, state the result and the proof technique and
 run the theory checks. A design threat that more data collection cannot
 remove is recorded now as a threat with its mechanism, not discovered
-after weeks of collection. The routes file gives substitute scoring
-dimensions; use them in Step 4 instead of Higher / Faster / Stronger /
-Cheaper / Broader when those do not fit.
+after weeks of collection. For causal or experimental designs, fill the
+clean-room Causal Design Card (section 2.7 of `empirical-and-theory-routes.md`)
+blind to treated outcomes. For theorem-heavy or broad-scope theory ideas,
+run the 7-line Notation Gate Scorecard and Top-Down Derivation Gate in
+section 4.2 of `empirical-and-theory-routes.md`, and optionally run the
+two-thread adversarial attack in `kill-argument.md`. The routes file gives
+substitute scoring dimensions; use them in Step 4 instead of Higher /
+Faster / Stronger / Cheaper / Broader when those do not fit.
 
 ### Step 3: Lifecycle and capability matching
 

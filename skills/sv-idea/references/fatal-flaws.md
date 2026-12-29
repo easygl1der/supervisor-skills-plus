@@ -31,7 +31,10 @@ required.
 ### F1: No novelty versus the closest prior work
 
 The idea replicates or barely varies a published baseline in the same
-subfield. Reviewers frame this as "dominated by prior work X".
+subfield. Reviewers frame this as "dominated by prior work X". Apply the
+six rules in `novelty-verdict-limits.md`: proximity is information, not a
+verdict; **no named published paper, no CRITICAL F1 / ABANDON**; crowded-but-deltaed
+is not fatal, and combination or finding novelty counts.
 
 ### F2: Wrong venue fit
 
@@ -91,9 +94,13 @@ Reviewers flag this as overclaiming.
 ### F1 detection
 
 - Ask: what does this idea add over the single closest prior work?
-- Red flag: the student cannot name a specific contribution in one
-  sentence, or the contribution is "we use a bigger model" or "we
-  combine two existing methods".
+- Calibrate with `novelty-verdict-limits.md`: verify every prior work via
+  live retrieval (tag degraded lookups `[UNVERIFIED]`), and never assign
+  CRITICAL F1 without naming the specific published paper that already
+  contains the result.
+- Red flag: the student cannot name a specific differing axis in one
+  reviewer-verifiable sentence, or an actual verified published paper
+  already proves/demonstrates the identical claim.
 
 ### F2 detection
 

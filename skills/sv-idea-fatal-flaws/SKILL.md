@@ -21,3 +21,4 @@ mechanism locks the verdict, as the procedure says. Otherwise offer
 
 See: ../sv-idea/references/procedure.md
 See: ../sv-idea/references/fatal-flaws.md
+See: ../sv-idea/references/novelty-verdict-limits.md

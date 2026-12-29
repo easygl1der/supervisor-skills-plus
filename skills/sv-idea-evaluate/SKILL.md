@@ -33,3 +33,5 @@ See: ../sv-idea/references/five-dimensions.md
 See: ../sv-idea/references/domain-evaluation-frameworks.md
 See: ../sv-idea/references/paradigm-shift-probe.md
 See: ../sv-idea/references/worked-examples.md
+See: ../sv-idea/references/novelty-verdict-limits.md
+See: ../sv-idea/references/kill-argument.md

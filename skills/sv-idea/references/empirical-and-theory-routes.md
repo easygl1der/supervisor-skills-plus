@@ -27,6 +27,8 @@ substitute dimensions below and add a design audit.
 
 ## 2. Empirical-study route
 
+(Includes clean-room causal and design-based identification card in section 2.7.)
+
 ### 2.1 Research-question set
 
 - Each question is answerable from the planned data, with a named unit of
@@ -109,6 +111,40 @@ concerns for an idea that has no data yet.
 | Threat exposure | How many design-time threats are severe and unmitigable? (inverse score) |
 | Actionability | Can each likely answer change what an audience does? |
 
+### 2.7 Causal and design-based identification card (clean-room)
+
+For `field: causal` or any randomized/network experiment, fill this
+outcome-blind design card BEFORE inspecting treated outcomes (Rubin 2008
+outcome-blinding principle; clean-room structure aligned to Peng Ding 2024
+finite-population notation):
+
+- **Question and estimand first:** Name the causal estimand (e.g., finite-population
+  ATE, direct/spillover exposure contrast) before naming any estimator.
+- **Design class:** Specify the exact randomization or observational
+  design (`cre`, `sre`, `rerandomization`, `cluster-rct`,
+  `two-stage-network`, `graph-cluster`, or observational `did`/`rd`/`iv`).
+  For observational designs, screen assignment mechanism before choosing a
+  method and complete the design audit before reading outcome estimates.
+- **Outcome-blind audit:** Inspect assignment vector $\mathbf{Z}$, network
+  adjacency $A$, exposure distribution $D_i = f_i(\mathbf{Z}, A)$,
+  pre-treatment covariate balance, differential/compositional attrition,
+  and ceiling/floor capping strictly blind to $Y_i^{\text{obs}}$.
+- **Bad-control and interference checks:**
+  1. Confirm zero post-treatment covariates $X_i(\mathbf{Z})$ enter
+     regression adjustment (e.g., Lin 2013 interacted OLS).
+  2. Verify exposure positivity $\pi_i(d) = P(f_i(\mathbf{Z}, A) = d) > 0$
+     and effective sample size via Monte Carlo draws from the true
+     assignment distribution $P(\mathbf{Z} = \mathbf{z})$.
+  3. **Randomization vs. clustering rule:** Never claim higher-level
+     clustered SEs handle spillover; spillover biases the estimand itself
+     and requires an interference-aware estimand and exposure design.
+- **Pre-committed diagnostics (`if_fails`):** Every diagnostic check MUST
+  record `{check, supports_if, if_fails}` BEFORE seeing results. A
+  diagnostic without a pre-committed `if_fails` action is decoration.
+- **Scope and peeking disclosure:** Record `claim_limit` (what the design
+  cannot establish), `untestable` identifying assumptions, and an explicit
+  boolean `estimates_already_seen: true | false`.
+
 ## 3. Worked example: a coverage gap foreseeable at design time
 
 A mining study of a niche software ecosystem's issue trackers planned a
@@ -163,6 +199,30 @@ strong if the technique is reusable. [src: note:n01§5.2] (candidate)
   assistant (MT-08). [src: skill:proof-review-math; skill:formalize-lean4] (confirmed)
 - The proofs are the evidence; never mark the idea thin because it has no
   experiments. [src: up:skills/sv-review-once/references/procedure.md] (confirmed)
+- **Seven-line Notation Gate Scorecard** (mandatory when theorem-heavy or
+  any proof step has `>= 5` nonstandard symbols; adapted from ARIS
+  `proof-orchestrator`, MIT):
+  ```text
+  Core semantic objects retained: <retained>/<declared> (<percent>)
+  Undefined symbols: <count>
+  Symbol collisions: <count>
+  One-use definitions: <count>/<all new symbols> (<percent>)
+  Maximum parallel representations of one object: <count>
+  Maximum alias-chain depth: <count>
+  Maximum active nonstandard symbols in one proof step: <count>
+  ```
+  Hard blocking rules: `Core semantic objects retained == 100%`,
+  `Undefined symbols == 0`, `Symbol collisions == 0` (different subscripts
+  do NOT cure a changed base glyph meaning). Warning thresholds: keep a new
+  symbol only if used `>= 3` times or in both statement and proof (inline
+  `<= 12`-char expressions used `<= 2` times); one-use definitions `<= 10%`
+  good (`> 20%` bad); parallel representations `<= 2`; alias-chain depth `1`
+  good (`>= 3` bad); active nonstandard symbols per step `<= 8` good
+  (`> 12` bad). Never improve the scorecard by inventing missing math.
+- **Top-Down Derivation Structure Gate:** Check that proofs open with the
+  target ("To prove $A$, it suffices to show $B, C, D$ via Lemma X"), list
+  immediate subgoals with explicit sources in acyclic order, and recombine
+  explicitly back to $A$. Record `Top-down derivation structure: PASS | FAIL | NOT_APPLICABLE`.
 
 ### 4.3 Substitute scoring dimensions
 
