@@ -27,9 +27,11 @@ import socket
 import sys
 import urllib.error
 import urllib.request
+from pathlib import Path
 from typing import Any, Optional
 
 DEFAULT_AXLE_URL = "https://axle.axiommath.ai"
+DEFAULT_MCP_ENV = Path.home() / ".config" / "agent-sync" / "mcp.env"
 STANDARD_AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
 RED_AXIOMS = {"sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"}
 
@@ -72,7 +74,7 @@ def _post_json(
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", "replace")[:600]
-        if exc.code == 429 or 500 <= exc.code <= 599:
+        if exc.code in (401, 403, 429) or 500 <= exc.code <= 599:
             raise TransientBackendError(f"HTTP {exc.code}: {body}") from exc
         raise RuntimeError(f"HTTP {exc.code}: {body}") from exc
     except (urllib.error.URLError, TimeoutError, socket.timeout, OSError) as exc:
@@ -233,23 +235,54 @@ def _verify_kimina_once(
     }
 
 
+def _load_mcp_env(env_path: Path = DEFAULT_MCP_ENV) -> dict[str, str]:
+    """Read key=value pairs from ~/.config/agent-sync/mcp.env if present."""
+    loaded: dict[str, str] = {}
+    if not env_path.exists():
+        return loaded
+    try:
+        for raw in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            if line.startswith("export "):
+                line = line[7:].strip()
+            k, _, v = line.partition("=")
+            k, v = k.strip(), v.strip()
+            if len(v) >= 2 and ((v[0] == v[-1] == '"') or (v[0] == v[-1] == "'")):
+                v = v[1:-1]
+            if k and v:
+                loaded[k] = v
+    except OSError:
+        return {}
+    return loaded
+
+
+def _env_get(name: str, file_env: dict[str, str], default: str = "") -> str:
+    val = os.environ.get(name)
+    if val is not None:
+        return val
+    return file_env.get(name, default)
+
+
 def _build_failover_chain(preferred_backend: str) -> list[tuple[str, str, str]]:
     """Return ordered list of (backend_kind, base_url, api_key) tuples."""
-    axle_url = os.environ.get("AXLE_API_URL", DEFAULT_AXLE_URL).rstrip("/")
-    primary_key = os.environ.get("AXLE_API_KEY", "").strip()
+    file_env = _load_mcp_env()
+    axle_url = _env_get("AXLE_API_URL", file_env, DEFAULT_AXLE_URL).rstrip("/")
+    primary_key = _env_get("AXLE_API_KEY", file_env).strip()
     extra_keys = [
         k.strip()
-        for k in os.environ.get("AXLE_API_KEYS", "").split(",")
+        for k in _env_get("AXLE_API_KEYS", file_env).split(",")
         if k.strip()
     ]
     kimina_url = (
-        os.environ.get("KIMINA_LEAN_URL")
-        or os.environ.get("KIMINA_API_URL")
+        _env_get("KIMINA_LEAN_URL", file_env)
+        or _env_get("KIMINA_API_URL", file_env)
         or ""
     ).strip().rstrip("/")
-    kimina_key = os.environ.get("KIMINA_API_KEY", "").strip()
-    fallback_url = os.environ.get("LEAN_FALLBACK_URL", "").strip().rstrip("/")
-    fallback_key = os.environ.get("LEAN_FALLBACK_API_KEY", "").strip()
+    kimina_key = _env_get("KIMINA_API_KEY", file_env).strip()
+    fallback_url = _env_get("LEAN_FALLBACK_URL", file_env).strip().rstrip("/")
+    fallback_key = _env_get("LEAN_FALLBACK_API_KEY", file_env).strip()
 
     chain: list[tuple[str, str, str]] = []
     if preferred_backend == "kimina":
@@ -267,6 +300,11 @@ def _build_failover_chain(preferred_backend: str) -> list[tuple[str, str, str]]:
         if key not in seen_keys:
             chain.append(("axle", axle_url, key))
             seen_keys.add(key)
+
+    # 2b. Automatic anonymous AXLE free-tier fallback if keyed tier fails (401/403/429/5xx)
+    if "" not in seen_keys:
+        chain.append(("axle", axle_url, ""))
+        seen_keys.add("")
 
     # 3. Optional self-hosted Kimina Lean Server
     if kimina_url:
