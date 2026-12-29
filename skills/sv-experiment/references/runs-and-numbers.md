@@ -6,6 +6,7 @@
 3. Checking the TeX against the numbers file
 4. Verified numbers before the paper
 5. State files over dashboards
+6. Exploration tree and dead-end provenance
 
 ## 1. Runs log
 
@@ -112,6 +113,7 @@ through `sv-supervisor-records` (replace the row; never append a second value).
 [src: note:n08§5#17] (confirmed)
 
 ## 5. State files over dashboards
+6. Exploration tree and dead-end provenance
 
 The authoritative state of labels, reviews and queues is a file that can be
 diffed: a database export, a state JSON, a TSV in git. A web UI or dashboard
@@ -125,3 +127,12 @@ exported file. [src: arc:11-mining-github-issue-audit/tree/docs/notes/20260812-r
   [src: arc:11-mining-github-issue-audit/tree/collaboration/README.md] (candidate)
 - Back up databases before every import.
 - STATUS cites the file and its hash, not the dashboard.
+
+## 6. Exploration tree and dead-end provenance
+
+When a series of experiments or simulation studies branches, pivots, or
+hits dead ends, append typed nodes (`question`, `decision`, `experiment`,
+`dead_end`, `pivot`) to `docs/exploration_tree.yaml` as a post-task
+epilogue following `exploration-tree.md`. Tag every node with an honest
+provenance (`user`, `ai-suggested`, `ai-executed`, `user-revised`) and
+never auto-upgrade `ai-suggested` without explicit confirmation.

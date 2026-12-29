@@ -29,15 +29,22 @@ stays exploratory. A changed covariate, cutoff, exclusion or stopping point
 after a look is a new, exploratory analysis.
 
 Exempt, with the owner's agreement: purely descriptive reporting, method
-development on simulated data, re-analysis of published results.
+development on simulated data, re-analysis of published results, and
+opt-in **Feasibility Mode** (`sv-experiment-feasibility`, only with
+explicit owner opt-in: registration is **deferred to the exit gate, not
+cancelled**, and nothing produced before exit may be claimed as
+confirmatory). Guard against statistical fallacies: no HARKing, garden of
+forking paths, optional stopping, or post-peek covariate addition.
 
 ## Steps
 
-1. **Before freezing, run what is cheap.** Every configuration in the plan
-   has run once on non-outcome data or simulations, and the cheapest run
-   that could falsify the prediction without touching the confirmatory
-   outcome has been done. Do not register over a pipeline that has never
-   executed.
+1. **Before freezing, run what is cheap ("Watch it fail" gate).** Every
+   configuration in the plan has run once on non-outcome data or
+   simulations, and the cheapest non-outcome falsifying check has run
+   (never register over a pipeline that has never executed). Apply the
+   Box 4-gate check: (a) analytic ground truth on toy scale, (b) kill
+   criteria tested, (c) explicit disconfirming outcome stated, (d) blind to
+   confirmatory outcomes.
 2. **Write** `docs/prereg/YYYY-MM-DD-<topic>.md` from `template.md`: question
    and estimand, hypotheses and prediction, primary analysis, decision rule,
    sample size and stopping, multiplicity, secondary and exploratory list,
@@ -82,7 +89,9 @@ registration lives.
 
 ## Hand-offs
 
+- Unproven compute or simulation pipeline: `sv-experiment-feasibility`.
 - Freezing the data, samples and gold set first: `sv-experiment-freeze`.
+- Surprising or impossible run result: `sv-experiment-anomaly`.
 - Numbers from the registered analysis into the paper:
   `sv-experiment-numbers`.
 - The decision to register, or a deviation: `sv-supervisor-records` (ADR).

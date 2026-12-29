@@ -19,6 +19,12 @@ Step 10, with `runs-and-numbers.md`. The check, from the repository root:
 
 See: ../sv-experiment/references/procedure.md
 See: ../sv-experiment/references/runs-and-numbers.md
+See: ../sv-prove/references/bound-verification.md
 
 A number that supports a confirmatory claim needs a passing
 `sv-experiment-prereg` audit; otherwise it is reported as exploratory.
+For theoretical rate, bound, or identity claims (`field: stats`, `causal`,
+or `math`), verify numbers against the `T` / `E` / `TL` Claim Evidence
+Ledger in `../sv-prove/references/bound-verification.md` (clearing
+`SELECTION_RISK`, `TUNING_GAP`, and `COMP_GAP`, and running the 7-step
+`CONTRADICTED` triage before editing code or theory).
