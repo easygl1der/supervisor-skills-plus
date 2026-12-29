@@ -36,6 +36,7 @@ or PDF under review; every finding refers to that version).
 | 5 and 6, figures and banned vocabulary | `forbidden-patterns.md` |
 | 7, section by section | `section-guides.md` |
 | 7b, devil's advocate | `devils-advocate-pass.md` |
+| 7c, theory, stats, or causal audit (`field` is `math`, `stats`, or `causal`) | `research-core` `checklists/proofs.md`; `../sv-prove/references/assumption-audit.md`; `../sv-prove/references/bound-verification.md`; `../sv-idea/references/kill-argument.md` |
 | submission day | `submission-day-runbook.md` |
 
 See: references/procedure.md
@@ -46,6 +47,9 @@ See: references/forbidden-patterns.md
 See: references/section-guides.md
 See: references/devils-advocate-pass.md
 See: references/submission-day-runbook.md
+See: ../sv-prove/references/assumption-audit.md
+See: ../sv-prove/references/bound-verification.md
+See: ../sv-idea/references/kill-argument.md
 
 ## Hand-offs
 

@@ -11,11 +11,13 @@
 - Task 1: Initialize
 - Task 2: Update status (replace, never append)
 - Task 3: Record a decision (ADR)
+- Task 3b: Micro-decisions ledger and principle notebook
 - Task 4: Sources of truth and syncs
 - Task 5: Notes lifecycle
 - Task 6: De-accrete docs
 - Task 7: Linear mirror (optional)
 - Task 8: Group-meeting decks
+- Task 9: Optional PreToolUse guardrails (`sv_guard.py`)
 - Checklist
 - Outputs
 
@@ -103,6 +105,22 @@ Load `research-core` (core rules in `references/core/records.md` and
 
 See also `adr.md`
 
+## Task 3b: Micro-decisions ledger and principle notebook
+
+1. Reserve `docs/adr/` for major architectural forks. Log everyday
+   micro-decisions (seed counts, baseline swaps, claim hedging, scope
+   adjustments) as append-only one-liners in `docs/decisions.md` with an
+   explicit ownership tag (`you decided`, `AI decided`, or
+   `you decided, AI proposed`). Silence is never confirmation.
+2. Optionally maintain an append-only `docs/notebook.md` (max 1 deduped
+   entry per turn; retrieve at most 3 relevant entries before substantive
+   work) and a `docs/config.md` `"I decide"` boundary list.
+3. For rules where authorities disagree, store a three-tier consensus card
+   (`consensus`, `sourced`, `contested`) and project override `docs/cards/G01+`
+   following `../sv-supervisor/references/consensus-cards.md`.
+
+See also `decisions-ledger.md`
+
 ## Task 4: Sources of truth and syncs
 
 1. Exactly one writable source per artifact per phase, named in STATUS and
@@ -158,6 +176,22 @@ When `sv-slides` finishes a meeting deck:
 3. Do not invent next steps that were not on the approved outline.
 
 See also `group-meetings.md`
+
+## Task 9: Optional PreToolUse guardrails (`sv_guard.py`)
+
+When a project opts in to mechanical writing and log protection, wire
+`../sv-supervisor/scripts/sv_guard.py` into `.claude/settings.json` per
+`../sv-supervisor/references/writing-guardrails.md`:
+
+1. `--mode edit-checkpoint` blocks the first text-draft edit per turn with
+   the checkpoint reminder so undecided research choices and draft
+   contradictions are surfaced to the owner.
+2. `--mode append-only` preserves existing byte prefixes on
+   `docs/decisions.md`, `docs/notebook.md`, `docs/runs.md`, and `LOG.md`,
+   and refuses destructive shell redirects (`>`, `>>`, `tee`, `sed -i`).
+3. `--mode tex-strict` (opt-in via `research.yaml` `proof.strict_mode: true`)
+   blocks unproved theorem environments and banned hand-waving phrases
+   outside `\unproven{}`.
 
 ## Checklist
 

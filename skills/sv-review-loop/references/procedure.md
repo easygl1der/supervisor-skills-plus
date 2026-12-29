@@ -141,7 +141,10 @@ For round k = 1 .. `max_rounds`:
 5. After each check: apply the authorized findings, commit per rule group as
    `CL-r<k>-c<n>: <summary> [<rule ids>]`, record with the span guard, and
    add one log row per finding (applied or not).
-6. Close the round: per-round summary, then test the stop rules.
+6. Close the round: per-round summary, enforce Critic Reset (`K=2`: Round 1
+   and Round 3 run as fresh read-only subagents with zero prior history;
+   Round 2 may run stateful) per `anti-sycophancy-gate.md`, then test the
+   stop rules.
 
 Finding ids: `CL-r<k>-c<n>-<nn>`; the regression re-run uses `c1R`.
 
@@ -195,11 +198,18 @@ span) need a one-line reason in the log.
 
 Stop at the end of the first round where:
 
-1. **all pass**: no failing confirmed item in any check;
+1. **all pass (gated by Forced-Fresh Promotion):** no failing confirmed item
+   in any check. If this pass came from a stateful round, enter
+   `FORCED_FRESH_PENDING` and run one blind fresh reviewer
+   (`omit_author_thinking=True`, manuscript + `research.yaml` + checklists
+   only, no round log or fix summary) per `anti-sycophancy-gate.md`; exit
+   clean only if the blind fresh reviewer concurs;
 2. **no change**: the round applied no edit;
 3. **oscillation**: the guard blocked a change back, or a fixed finding came
    back;
-4. **budget**: `max_rounds` reached.
+4. **budget (`ESCALATED_BLOCKED`)**: `max_rounds` (default 3) reached with
+   unresolved confirmed findings; emit `docs/log/review-escalation-<date>.md`
+   for the human owner.
 
 ## Output: the round log
 

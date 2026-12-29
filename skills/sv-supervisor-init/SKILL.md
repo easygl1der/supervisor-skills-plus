@@ -22,12 +22,18 @@ Init of the former `research-supervisor` plus Task 1 of the former
    writing. "unknown" is an accepted answer.
 2. Run "Task 1: Initialize" of
    `../sv-supervisor-records/references/procedure.md`: ask before creating
-   `docs/`, copy the templates, fill Sources of truth in STATUS, write ADR
-   0001, add private paths to `.gitignore`.
-3. A field with no profile loads `_template.md`; offer
+   `docs/`, copy the templates (including optional `docs/decisions.md` from
+   `decisions-ledger.md`), fill Sources of truth in STATUS, write ADR 0001,
+   add private paths to `.gitignore`.
+3. When `field` is `math`, `stats`, or `causal`, ask whether to enable
+   `proof.strict_mode: true` in `research.yaml` and whether to scaffold the
+   opt-in PreToolUse guardrails (`../sv-supervisor/scripts/sv_guard.py`) in
+   `.claude/settings.json`.
+4. A field with no profile loads `_template.md`; offer
    `sv-write-style-mine` to build one.
 
 See: ../sv-supervisor/references/procedure.md
+See: ../sv-supervisor/references/writing-guardrails.md
 See: ../sv-supervisor-records/references/procedure.md
 
 ## Hand-offs

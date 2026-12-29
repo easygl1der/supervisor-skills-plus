@@ -50,10 +50,18 @@ up front and back-filled.
 
 ## Capability check
 
-- **Literature search**: a scholarly search tool if available; otherwise web
-  search over scholarly indexes; otherwise shell access to public APIs
-  (Crossref, Semantic Scholar, arXiv, DBLP). With no retrieval at all, this
-  skill does not run: say so rather than writing a survey from memory.
+- **Literature search (four-tier retrieval hierarchy):**
+  1. **Primary Academic MCPs** (preferred when configured): `openalex`
+     (250M+ works, OQL, semantic search, `resolve_references` batch
+     DOI/citation check), `semantic-scholar` (two-way citation graphs,
+     `snippet_search`, bulk metadata), and `arxiv` (recent 6-month
+     preprints, author-submitted LaTeX section reads, authoritative BibTeX).
+  2. **Unified fallback MCP:** `paper-search` (Crossref, SSRN, OpenReview,
+     Unpaywall, CORE) or host `academic-mcp`.
+  3. **Web search or shell APIs:** `search_web` or Crossref/arXiv/S2 REST
+     via `curl`.
+  4. **No retrieval at all:** refuse to run; say so rather than writing a
+     survey from memory.
 - **Sub-agents**: when the environment can spawn parallel sub-agents, each
   search perspective runs as its own agent with a clean context; without
   them, run the perspectives serially yourself. The method does not change,

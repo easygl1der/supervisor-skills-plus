@@ -28,6 +28,15 @@ Try at least one round per pattern. In multi-perspective search, each
 perspective uses one or two patterns; three to five perspectives at about
 two rounds each sets the floor, with no ceiling: coverage decides.
 
+## Tool-routing matrix by search pattern
+
+| Pattern / need | Primary MCP route | Fallback |
+|---|---|---|
+| Patterns 1-3 (broad keyword, semantic, survey) | `openalex.search_works` (`preview: true` to tune OQL count first) + `arxiv` (last 6 months CS/Stat/Math) | `paper-search` / web search |
+| Pattern 4 (researcher profile) | `openalex.search_entities` + `semantic-scholar` author endpoints | DBLP / Google Scholar web |
+| Pattern 5 (citation chaining) | `semantic-scholar` (`get_paper` citations and references) or `openalex.list_citations` | Crossref / OpenAlex REST |
+| Deep technical check (exact equations/assumptions without full PDF OCR) | `arxiv` LaTeX outline -> single-section read | `semantic-scholar.snippet_search` |
+
 ## Blind-spot discovery
 
 After the second round, run a blind-spot check:
@@ -53,5 +62,9 @@ Literature distributes differently across fields:
   the disease name; note trial phase.
 - **Social science**: search effect sizes and designs (RCT, DID, IV)
   alongside the topic.
+- **Statistics and causal inference**: search arXiv `stat.ME`, `math.ST`,
+  and `econ.EM` alongside JASA, Annals of Statistics (AoS), Biometrika,
+  Econometrica, and JRSS-B using OpenAlex source filters; check both
+  design-based finite-population and superpopulation lineages.
 - **Cross-disciplinary topics**: search each discipline separately, then
   merge; a single discipline's keywords will not surface the others.

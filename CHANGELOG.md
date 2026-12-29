@@ -6,6 +6,51 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added (ADR 0022: `sv-prove` group, Cloud Lean 4, ideation/feasibility/anomaly sub-commands, and PreToolUse guardrails, 2026-12-29)
+- New 13th group `sv-prove` with six slash-only sub-commands (`sv-prove-design`,
+  `sv-prove-draft`, `sv-prove-audit`, `sv-prove-repair`, `sv-prove-sharpen`,
+  `sv-prove-readability`), nine shared references (`theory-design.md`,
+  `proof-drafting.md`, `audit-protocol.md`, `assumption-audit.md`,
+  `repair-ladder.md`, `relaxation-pathways.md`, `readability-pass.md`,
+  `bound-verification.md`, `cloud-lean-protocol.md`), and two MIT stdlib-only
+  scripts (`proof_gap_scan.py` and zero-dep `lean_cloud_verify.py` supporting
+  AXLE primary, `AXLE_API_KEYS` rotation, `KIMINA_LEAN_URL` /
+  `LEAN_FALLBACK_URL` failover, `#print axioms` PaperLib Axiom Ledger, and
+  `--test-mutation` Able-to-Fail smoke testing).
+- `research-core`: fixed `stats.md` and `causal.md` `stub` -> `partial` table
+  drift; added `references/checklists/proofs.md` (`PR-01`..`PR-10`), `ST-10`..`ST-12`,
+  `CI-08`..`CI-09` (JASA/AoS/JRSS-B design-based finite-population causal
+  rules including Rubin outcome-blinding, Peng Ding 2024 notation alignment,
+  and interference randomization-vs-clustering warning), `MT-10`, `T`/`E`/`TL`
+  Bound & Rate Verification Ledger, three-tier epistemic consensus tags
+  (`consensus`/`sourced`/`contested`), micro-decision ledger template
+  (`decisions-ledger.md`) with ownership tags, and A3 multi-agent dispatching
+  conventions in `ai-collaboration.md`.
+- `sv-idea`: added `sv-idea-brainstorm` (5-lens blind A/B/C fan-out,
+  Abstraction Ladder, 6 Reformulation Operators, Gentner/Boden, Type-A/Type-B
+  split, anti-packaging), `ideation-operators.md`, `novelty-verdict-limits.md`,
+  `kill-argument.md`, and clean-room Causal Design Card + 7-line Notation Gate
+  in `empirical-and-theory-routes.md`.
+- `sv-experiment`: added `sv-experiment-feasibility` (opt-in feasibility-first
+  mode with Two Iron Laws, 3 scaling probes, fired kill criteria, human exit
+  gate), `sv-experiment-anomaly` (4-phase root-cause investigation and
+  3-failure stop), `exploration-tree.md` (`docs/exploration_tree.yaml` DAG
+  with 4 provenance tags), and wired `bound-verification.md` + Box 4-gate into
+  `sv-experiment-prereg` and `sv-experiment-numbers`.
+- `sv-litreview`: added 4-tier Academic MCP retrieval hierarchy (`openalex`,
+  `semantic-scholar`, `arxiv`), pattern-to-tool routing matrix, Stats/Causal
+  discipline row, and batch `openalex.resolve_references` verification.
+- `sv-review`: added `anti-sycophancy-gate.md` (K-round critic reset,
+  Forced-Fresh Promotion with `omit_author_thinking=True`, 3-round escalation)
+  to `sv-review-loop` and Step 7c Theory/Proof/Simulation Audit Gate to
+  `sv-review-once`.
+- `sv-supervisor`: added `decisions-ledger.md`, `writing-guardrails.md`,
+  `consensus-cards.md`, and opt-in MIT PreToolUse hook `sv_guard.py`
+  (`edit-checkpoint`, `append-only`, `tex-strict`).
+- `sv-help`: registered `sv-prove` in `skill-map.md` and added Recipe 7
+  (Theory breakthrough) and Recipe 8 (Statistics and causal journal submission)
+  to `recipes.md`. Total: 13 groups, 64 sub-commands (79 skill directories).
+
 ### Added
 - `sv-write-check`: checks one draft against the project's own writing
   rules. The rule files come from a new `writing:` block in `research.yaml`

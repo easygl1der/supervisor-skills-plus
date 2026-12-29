@@ -4,17 +4,25 @@
 
 For every candidate reference:
 
-**Step 1: existence.** Search the full title (or a distinctive fragment plus
-the first author's surname).
+**Step 1: existence (batch automated first).** When Primary Academic MCPs are
+available, run `openalex.resolve_references` (up to 25 citations per call)
+first to confirm existence and backfill canonical DOIs, falling back to
+`semantic-scholar` or `arxiv` by arXiv ID or full title plus first author's
+surname.
 - Found with matching title and authors: existence passes.
 - Found but title or authors differ: flag and confirm whether it is the same
   work.
-- Not found: grade UNVERIFIABLE; it does not enter the survey. Never keep it
-  with a warning label attached.
+- Lookup fails because tools are degraded or offline: tag `[UNVERIFIED]`
+  (never silently promote to `VERIFIED`, and still exclude from final paper
+  prose per the grey-zone rule).
+- Not found under live search: grade `UNVERIFIABLE`; it does not enter the
+  survey. Never keep an unconfirmed reference with a warning label attached
+  in final prose.
 
-**Step 2: quote accuracy.** Does the finding quoted in the text match the
-paper's title and abstract? With metadata only, do not fabricate method
-details or specific numbers.
+**Step 2: quote accuracy.** Before quoting exact theorem statements,
+convergence rates, or numerical bounds, verify against the source using
+`semantic-scholar.snippet_search` or an `arxiv` section-level LaTeX read.
+With metadata only, do not fabricate method details or specific numbers.
 
 ## Five-grade verdict
 

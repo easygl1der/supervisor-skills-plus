@@ -313,6 +313,33 @@ paper answers it. This is MA-05 and, for SE, SE-19.
 
 See also `devils-advocate-pass.md`
 
+### Step 7c: Theory, proof, and simulation audit gate (`math`, `stats`, `causal`)
+
+When `research.yaml` sets `field` to `math`, `stats`, or `causal` (or when
+the manuscript proves theorems or runs theoretical Monte Carlo studies),
+also run:
+
+1. **Proofs checklist (`PR-01`..`PR-10`):** Verify statement gate, absence
+   of banned hand-waving outside `\unproven{}`, Named-Class-Attribution on
+   any reduction/complexity claim, and honest verification labels
+   (`AUDIT_PASS (non-formal)` vs. zero-`sorry`, statement-matched Lean 4
+   with PaperLib Axiom Ledger).
+2. **Assumption Load-Bearing Audit (`T1`-`T4`, `assumption-audit.md`):**
+   Separate mathematical proof severity (`S0`-`S3`) from editorial
+   consequence (`CRITICAL`/`MAJOR`/`MINOR`). Flag `T3` central-difficulty
+   pre-emption and `T4` comparative axis reversal as editorial blockers.
+3. **Failure certificates:** Require one of the five canonical Failure
+   Certificates before confirming any `S0`, `S1`, or `INVALID` theorem
+   finding.
+4. **Simulation bound verification (`bound-verification.md`):** Check the
+   Claim Evidence Ledger (`T`/`E`/`TL` required vs. reached level), verify
+   zero unresolved `SELECTION_RISK`, `TUNING_GAP`, and `COMP_GAP` flags, and
+   confirm `CONTRADICTED` mismatches completed the 7-step triage.
+5. **Optional two-thread kill-argument (`kill-argument.md`):** For
+   theorem-heavy or broad-scope manuscripts, run isolated Attack (~200
+   words) -> isolated Adjudicator (3-7 atomic points) -> deterministic
+   `PASS`/`WARN`/`FAIL`.
+
 ### Step 8: Integrity gate
 
 Run the checks in the Integrity gate section below.

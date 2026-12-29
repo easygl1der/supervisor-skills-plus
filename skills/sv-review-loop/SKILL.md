@@ -25,6 +25,9 @@ Step 0 and Setup.
 2. Venue and field style fit: `sv-write-style-apply` check mode.
 3. Language and de-AI: `sv-write-humanize-audit`.
 4. Regression: check 1 again on the spans check 3 changed.
+5. Critic Reset & Forced-Fresh Promotion (`anti-sycophancy-gate.md`): reset
+   the reviewer to fresh every `K=2` rounds, and require a blind fresh
+   confirmation (`omit_author_thinking=True`) before exiting clean.
 
 Default budget is three rounds (`research.yaml` `check_loop.max_rounds`).
 "Report only" means one round and no edits.
@@ -35,11 +38,13 @@ Default budget is three rounds (`research.yaml` `check_loop.max_rounds`).
 |---|---|
 | Every run | `procedure.md`, `round-procedure.md` |
 | Starting the log | `log-template.md` |
+| Critic reset & blind exit gate | `anti-sycophancy-gate.md` |
 | Span guard between checks | `scripts/span_guard.py` (commands in `procedure.md`, Oscillation guard) |
 
 See: references/procedure.md
 See: references/round-procedure.md
 See: references/log-template.md
+See: references/anti-sycophancy-gate.md
 
 ## Hand-offs
 

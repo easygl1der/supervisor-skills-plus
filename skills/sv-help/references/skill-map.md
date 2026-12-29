@@ -61,12 +61,13 @@ Open the group SKILL.md for the row. Do not rebuild its table here.
 | Situation | Open |
 |---|---|
 | survey a topic, or map cards already read | `sv-litreview` |
-| judge whether a new idea is worth pursuing | `sv-idea` |
+| brainstorm directions, judge whether a new idea is worth pursuing, or run a kill-argument check | `sv-idea` |
+| design theorems, draft proofs, run adversarial or cloud Lean 4 proof audits, repair gaps, sharpen assumptions, or polish proof readability | `sv-prove` |
 | thesis proposal, grant, or research statement | `sv-proposal` |
-| freeze inputs, log runs, trace printed numbers, or package a replication artifact | `sv-experiment` |
+| benchmark feasibility, freeze inputs, pre-register, log runs or exploration tree, debug anomalies, trace numbers or T/E/TL bounds, package a replication artifact | `sv-experiment` |
 | design, draw, plot, or rebuild a figure | `sv-figure` |
 | weekly report or paper talk | `sv-slides` |
-| STATUS, TODO, a decision, a source of truth, a meeting log | `sv-supervisor` (records row) |
+| STATUS, TODO, ADRs, micro-decisions ledger, sources of truth, PreToolUse guardrails, meeting log | `sv-supervisor` (records row) |
 | lessons into research-core after a milestone | `sv-supervisor` (harvest row) |
 
 `sv-supervisor-mode` is the skill that limits `sv-idea` to judging a new

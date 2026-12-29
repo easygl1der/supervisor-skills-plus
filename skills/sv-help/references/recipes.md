@@ -17,6 +17,8 @@ that reads sources, writes only its own new files, and reports back.
 4. Weekly report
 5. Connect papers to the project
 6. Short chains
+7. Theory breakthrough (design, draft, audit, cloud Lean 4, repair, readability)
+8. Statistics and causal journal submission (ideation, feasibility, prereg, T/E/TL bounds, kill-argument)
 
 ## 1. Written report to an advisor
 
@@ -119,3 +121,41 @@ Finish the language of an article:
 Understand one thing, with no manuscript edit: `sv-study-quick-explain` or
 `sv-study-paper`. A one-shot explanation stays in study. Finished prose
 goes to the panel.
+
+## 7. Theory breakthrough (design, draft, audit, cloud Lean 4, repair, readability)
+
+| # | step | skill | who | input → output | user decides |
+|---|---|---|---|---|---|
+| 1 | classify track (`THEORY` / `METHODOLOGY` / `APPLICATION`) and anchor to literature inertia | `sv-prove-design` | main + sub, par (5 anchor angles) | problem statement → `LITERATURE_ANCHOR.md`, `FRAMEWORK_DESIGN.md` | track and positioning |
+| 2 | draft proofs via AlphaProof 5-stage pipeline, strict `\unproven{}`, and Obligation Ledger | `sv-prove-draft` | main | lemma DAG → proof package (`Verification: Not checked`) + `proof_gap_scan.py` | nothing yet |
+| 3 | adversarial audit (S0-S3, Failure Certificates, T1-T4, Compute Node falsification, AXLE cloud Lean 4 + Axiom Ledger, Forced-Fresh critic) | `sv-prove-audit` | sub, fresh (dual audit) | proof package → audit report + `lean_cloud_verify.py` certificate | nothing yet |
+| 4 | checkpoint: audit findings and assumption tensions | none | main | audit report → confirmed S0-S2 gaps and T1-T4 ledger | repair vs. sharpen vs. pivot |
+| 5 | repair gaps via Phase A (L1-L3) before gated Phase B (L4/L5) with Change Logs and Closure Matrix | `sv-prove-repair` | main | audit report → `REPAIR_PROPOSAL_<date>.md` | approve any L4/L5 edit |
+| 6 | blind post-repair verification (plus optional `[Data \| Framework \| Regime]` sharpening) | `sv-prove-audit`, `sv-prove-sharpen` | sub, fresh | revised proofs → `AUDIT_PASS (non-formal)` or `FORMALLY VERIFIED (Lean 4)` | whether assumptions are sharp enough |
+| 7 | post-approval 6-layer exposition polish (Prime Invariant: never change math) | `sv-prove-readability` | main | verified proofs → journal-ready proof text + proposed structural edits | accept proposed structural edits |
+| 8 | record accepted theorem/assumption decisions | `sv-supervisor-records` | main | final theorem set → `docs/decisions.md` or ADR | what is locked |
+
+- Not done: no silent L4/L5 theorem weakening without user approval; no
+  claiming formal verification without zero-`sorry` Lean 4 kernel pass.
+- Comes back to you: rows 1, 4, 5, and 7.
+- Blocking question: whether the target is `THEORY`, `METHODOLOGY`, or
+  `APPLICATION`, and whether cloud Lean 4 formalization is in scope.
+
+## 8. Statistics and causal journal submission (ideation, feasibility, prereg, T/E/TL bounds, kill-argument)
+
+| # | step | skill | who | input → output | user decides |
+|---|---|---|---|---|---|
+| 1 | divergent ideation via 5-lens blind A/B/C fan-out + creative operators, then Type-A mechanical filter only | `sv-idea-brainstorm` | sub, par (blind A/B/C) -> main | direction → annotated candidate cards | pick 2-3 candidates |
+| 2 | calibrated novelty check (Academic MCPs under `novelty-verdict-limits.md`) + outcome-blind Causal Design Card or 7-line Notation Gate | `sv-litreview-survey`, `sv-idea-evaluate` | sub, par -> main | candidates → verified prior-work table + design card + verdict | commit, pivot, or log `dead_end` |
+| 3 | opt-in feasibility mode (minimal E2E runner + 3 scaling probes with fired kill criteria + exploratory campaign) | `sv-experiment-feasibility` | main | prototype solver/DGP → `docs/feasibility/` memo (Exploratory) | opt in or skip; exit gate choice |
+| 4 | freeze inputs and pre-register estimand, hypotheses, `if_fails` diagnostics, and `T`/`E`/`TL` bound targets | `sv-experiment-freeze`, `sv-experiment-prereg` | main | frozen DGP/data → git-stamped `docs/prereg/` file | confirm pre-registered plan |
+| 5 | execute simulations; halt on ANY surprising/too-good anomaly for root-cause triage before adjusting | `sv-experiment-runs`, `sv-experiment-anomaly` | main | runs → `docs/runs.md`, `analysis/numbers.json` | approve any deviation |
+| 6 | audit prereg and verify `T`/`E`/`TL` Claim Evidence Ledger + printed numbers (clear `SELECTION_RISK`/`TUNING_GAP`/`COMP_GAP`) | `sv-experiment-prereg`, `sv-experiment-numbers` | main | numbers + TeX → verified numbers + Claim Evidence Ledger | accept exploratory downgrades |
+| 7 | two-thread hostile kill-argument attack + pre-submission audit + bounded review loop with Forced-Fresh Promotion | `sv-review-once`, `sv-review-loop` | sub, fresh (isolated threads) | full manuscript → kill-argument verdict + forced-fresh clean pass | resolve unresolved items |
+| 8 | post-task epilogue: update `docs/exploration_tree.yaml` (`user`/`ai-suggested` tags) and `docs/decisions.md` | `sv-supervisor-records` | main | session history → exploration tree + decisions ledger | confirm provenance tags |
+
+- Not done: no peeking at confirmatory outcomes during design/feasibility;
+  no claiming higher-level clustered SEs fix network spillover bias.
+- Comes back to you: rows 1, 2, 3, 4, and 7.
+- Blocking question: target journal (JASA / AoS / JRSS-B / Biometrika /
+  Econometrica) and whether the user explicitly opts into feasibility mode.
