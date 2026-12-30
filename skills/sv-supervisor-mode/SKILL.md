@@ -62,6 +62,21 @@ Do not require `research.yaml`. Use the project's own status files.
 `research.yaml` is one form, not something to create unless the user
 asked to init a project.
 
+## Goal mode, failover, and closeout
+
+- **Anti-early-stop (goal mode):** in long-running or autonomous research
+  sessions, continue executing reversible verification, formalization, and
+  evidence-building tasks until acceptance gates clear; do not stop early
+  on a skeleton summary.
+- **Timeout failover:** bound long-running parser, web, or cloud-verifier
+  calls with explicit timeouts and fail over cleanly to documented backup
+  channels (local -> cloud API -> anonymous tier) instead of hanging.
+- **Subagent reuse vs. side-chat triage:** reuse isolated subagents within
+  one research block for paired A/B critics and targeted checks; recommend
+  a separate side chat only after a major branch is locked.
+- **Pre-closeout check:** before declaring done, re-read the user's
+  requirements line by line and verify zero unaddressed items remain.
+
 ## Stop
 
 Stop at each checkpoint and after the last row. With no confirmed plan,

@@ -24,6 +24,10 @@ The session part of the former `research-supervisor`. Load
    Show at most 12 lines: stage, deadline with source and days left,
    blockers, overdue guidance, open markers, records warnings.
 4. "Step 3: Route" and "Step 4: Hand off". Stop there.
+5. **Post-compaction archaeology (when context was compacted or resumed):**
+   before major planning or rule harvesting, dispatch a read-only subagent
+   to mine recent session transcripts, handoff logs, and `LOG.md` so no
+   earlier user preferences or constraints are lost.
 
 When `research.yaml` is missing and the request is not about reading or
 learning: `sv-supervisor-init`.

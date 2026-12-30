@@ -149,3 +149,17 @@ Run by: sv-experiment, sv-review-once, sv-review-loop
 - Scope: core
 - Owner: sv-review-once, sv-review-loop
 - Src: arc:10-requirements/venue/fse-2027-requirements.md
+
+### IN-14 Three-tier numerical data provenance declaration
+- [ ] Check: Prose, tables, and executive summaries explicitly label every
+  numerical result as pure mathematical, pure synthetic Monte Carlo,
+  public-topology semi-synthetic, or real empirical outcome data; when no
+  real empirical outcome data exist, the opening declaration states so
+  plainly and all scripts run deterministically inside the repo without
+  external scratch paths.
+- Why: Ambiguous synthetic or semi-synthetic tables mislead readers into
+  assuming real experimental data were analyzed.
+- Status: candidate
+- Scope: core
+- Owner: sv-experiment-numbers, sv-figure-design, sv-review-panel, sv-review-once
+- Src: user:2026-12-30

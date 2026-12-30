@@ -2,9 +2,10 @@
 name: sv-write
 description: >-
   Entry point for research writing: skeletons, sections, polish, translation,
-  critique, de-AI in English or Chinese, a parallel review panel, and venue
-  style. Routes to one sv-write sub-command and says which. Use when the user
-  asks to write, revise, polish, de-AI or style research text.
+  critique, primary-source audits of author prose, de-AI in English or
+  Chinese, a parallel review panel, and venue style. Routes to one sv-write
+  sub-command and says which. Use when the user asks to write, revise,
+  fact-check, polish, de-AI or style research text.
 license: CC-BY-NC-SA-4.0
 ---
 
@@ -40,6 +41,7 @@ names them.
 | translate my Chinese draft, rewrite Chinese-English | `sv-write-translate` |
 | what is wrong with this draft, critique, do not edit | `sv-write-critique` |
 | check the draft against my own rules, the advisor's rules, the project's writing standard | `sv-write-check` |
+| check every word and formula of my handwritten prose against primary sources without editing | `sv-write-source-audit` |
 | remove AI tone from a paper or thesis chapter | `sv-write-humanize-paper` |
 | remove AI tone from a weekly report, progress or technical report | `sv-write-humanize-report` |
 | remove AI tone from slides or a Beamer deck | `sv-write-humanize-slides` |
@@ -54,14 +56,15 @@ These files live once, in this folder, and the sub-commands point here:
 
 - `evidence-discipline.md`, `prose-delivery.md`, `verification-ladder.md`,
   `citation-style.md`, `empirical-study-skeleton.md` (drafting).
-- `faithfulness.md`, `section-conventions.md`, `academic-phrasebank.md`,
-  `ai-tone-guardrails.md` (editing existing prose).
+- `faithfulness.md`, `primary-source-audit.md`, `section-conventions.md`,
+  `academic-phrasebank.md`, `ai-tone-guardrails.md` (editing and auditing existing prose).
 - `humanize/`: the de-AI core (`core.md`), its diagnosis, editing contract,
   pattern catalog, the Chinese rules (`zh.md`), and the avoid-ai-writing
   licence.
 - `writing-panel.md`: three reviewers, then one merged draft.
 
 See: references/faithfulness.md
+See: references/primary-source-audit.md
 See: references/humanize/core.md
 See: references/writing-panel.md
 

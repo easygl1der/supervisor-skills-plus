@@ -26,6 +26,7 @@ material, and say which route was taken.
 | `technique`, or new problem or setting (AI/ML, systems, databases) | `technique.md`, `paper-types.md`, `thinking-template.md`, `consistency-checks.md`; `worked-examples.md` only when an example helps | Positioning, thinking template, four checks, severity summary |
 | `benchmark` | `benchmark.md`, then per pillar: `gap-analysis.md`, `benchmark-design.md`, `construction-pipeline.md`, `experiments.md`, `paper-structure.md`; `checklist.md` for the self-check; `instantiation-template.md` when the user wants a fillable form | Five-pillar table, Introduction chain, Section 2 to 7 outline, unresolved Critical and Major items |
 | `empirical-study` (RQ-driven mining, survey, qualitative) | `../sv-write/references/empirical-study-skeleton.md` and the field profile's "Typical structure" | Section skeleton with one RQ block per question |
+| `compendium-report` (short author-voice body + mega-appendix) | `../sv-write/references/primary-source-audit.md` (Section 5) | Living outline MD with inline relative figures, chronological volume dividers, single-source appendix map, and pre-delivery scrub list |
 | `theory`, or `field: math` | Hand to `sv-write-section` (math route) | |
 
 `orchestrator-notes.md` is historical context only; do not load it for a
@@ -34,6 +35,7 @@ task.
 See: references/technique.md
 See: references/benchmark.md
 See: ../sv-write/references/empirical-study-skeleton.md
+See: ../sv-write/references/primary-source-audit.md
 
 ## Rules
 

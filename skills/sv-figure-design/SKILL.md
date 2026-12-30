@@ -36,5 +36,9 @@ See: ../sv-figure/references/archive-figure-rules.md
 
 ## Hand-offs
 
+- **Hero or lineage figure mockups first:** Before drawing a flagship
+  overview, taxonomy, or lineage diagram, present 2 to 3 distinct layout
+  or visual-direction mockups (e.g., metro map, layered tree, swimlane)
+  for the author to pick before full production.
 - Producing the figure: `sv-figure-plot`, `sv-figure-tikz`,
   `sv-figure-html`, or `sv-figure-drawio` for a reference image.

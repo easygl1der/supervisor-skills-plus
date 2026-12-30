@@ -1,6 +1,6 @@
 # Citation verification protocol
 
-## Two-step verification
+## Three-step verification
 
 For every candidate reference:
 
@@ -23,6 +23,15 @@ surname.
 convergence rates, or numerical bounds, verify against the source using
 `semantic-scholar.snippet_search` or an `arxiv` section-level LaTeX read.
 With metadata only, do not fabricate method details or specific numbers.
+
+**Step 3: relevance and mis-citation critique.** Existence and quote match
+are necessary but not sufficient. Audit whether each retrieved reference
+actually transfers to the current design, regime, and asymptotic assumptions:
+explicitly separate genuinely load-bearing citations from tangential or
+wrong-regime citations (e.g., superpopulation i.i.d. or observational
+results misapplied to finite-population design-based settings). In vault or
+working research notes, link every cited result to the exact ingested
+theorem or transcript heading rather than a bare paper title.
 
 ## Five-grade verdict
 

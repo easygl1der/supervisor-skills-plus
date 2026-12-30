@@ -344,3 +344,41 @@ Run by: sv-write-section, sv-write-intro, sv-write-polish, sv-write-humanize-pap
 - Scope: core
 - Owner: sv-write-humanize-paper, sv-write-polish, sv-review-loop
 - Src: up:skills/sv-write-section/references/verification-checklist.md
+
+### WR-34 Author-owned prose frozen and primary-source audited
+- [ ] Check: Author-written evaluation and synthesis sections are never
+  silently rewritten; before advisor or external submission, technical
+  claims, formulas, theorem labels, and historical attributions pass a
+  read-only primary-source audit with graded options for author approval.
+- Why: Silent edits erase author voice, while unchecked technical slips
+  (wrong-regime formulas, reversed special cases, ghost labels) hurt
+  credibility immediately.
+- Status: candidate
+- Scope: core
+- Owner: sv-write-source-audit, sv-write-check, sv-review-once
+- Src: user:2026-12-30
+
+### WR-35 Compiled report and mega-appendix pre-delivery scrub
+- [ ] Check: Before compiling a report or multi-volume compendium PDF,
+  draft note callouts, second-person AI-to-author coaching sections,
+  internal repository IDs, local scratch paths, and unresolved
+  cross-timeline contradictions between baseline and updated appendices are
+  scrubbed or bridged with explicit chronological evolution notes.
+- Why: Raw working notes leak internal coaching and stale claims into
+  external deliverables.
+- Status: candidate
+- Scope: core
+- Owner: sv-write-check, sv-review-once
+- Src: user:2026-12-30
+
+### WR-36 Exploratory scope and honest unfixed-interest preservation
+- [ ] Check: During exploratory research phases, divergent multi-branch
+  plans remain center-out clusters rather than premature single-paper
+  drafts, and sections on personal research interests never fabricate
+  fixed directions when the author is still actively exploring.
+- Why: Forced premature narrowing and fabricated certainty distort the
+  actual state of the research program.
+- Status: candidate
+- Scope: core
+- Owner: sv-review-panel, sv-write-skeleton, sv-proposal
+- Src: user:2026-12-30

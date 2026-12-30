@@ -186,6 +186,13 @@ research threads [src: user:2026-12-29] (confirmed):
   research threads or subagent branches running simultaneously so the human
   owner can genuinely review outputs, verify claims, and maintain decision
   ownership.
+- **Reuse-Before-Build and cloud-first verification isolation:** Before
+  building custom formalization code or infrastructure, survey reusable
+  open-source libraries first. Keep heavy formalization toolchains (e.g.,
+  Lean 4 builds) out of the main writing/research repository by preferring
+  cloud verification with documented failover tiers or isolating builds in
+  a separate private companion repository without polluting upstream repos.
+  [src: user:2026-12-30] (candidate)
 
 ## Records and experiments
 

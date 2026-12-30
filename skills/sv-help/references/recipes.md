@@ -65,7 +65,7 @@ Rows 4 to 8 repeat for each must and should paper, inside its budget.
 |---|---|---|---|---|---|
 | 1 | a fresh subagent plays the named reader and asks N questions per section | none | sub, par | draft and who the reader is → questions per section | N and the reader |
 | 2 | name-swap test: swap the paper's name for another; a sentence still true after the swap is summary, not evaluation | none | sub, par | draft → sentences that pass the swap | which to rewrite |
-| 3 | critique with no edits, and a check against the project's own rules | `sv-write-critique`, `sv-write-check` | sub, par | draft → ranked problems, each naming the rule it breaks | nothing yet |
+| 3 | critique with no edits, a primary-source word-by-word audit of author prose, and a check against the project's own rules | `sv-write-critique`, `sv-write-source-audit`, `sv-write-check` | sub, par | draft -> ranked problems, verified strengths, and voice-preserving options | nothing yet |
 | 4 | checkpoint: questions and problems | none | main | rows 1 to 3 → one list | what to fix |
 | 5 | rehearse answers | none | main | questions → the user's answers and the gaps they show | which answers need text |
 | 6 | apply fixes | `sv-write-polish` | main | draft and agreed fixes → revised draft | accept each change |

@@ -13,7 +13,7 @@
 The learner's records (what they know, how they misunderstood things, every
 session) must survive skill upgrades, be shared across machines and tools,
 and stay private. So they live in a private git repository, `study-vault`
-(suggested: `easygl1der/study-vault`), never inside this skill or
+(suggested: `<user>/study-vault`), never inside this skill or
 `research-core`. [src: user:2026-10-16] (confirmed)
 
 ## 2. Finding the vault
@@ -29,7 +29,7 @@ and stay private. So they live in a private git repository, `study-vault`
 First use: `python skills/sv-study/scripts/vault.py init ~/study-vault` creates
 the layout below, an empty `knowledge.yaml`, a README and a git repository;
 then the learner adds a private remote
-(`gh repo create easygl1der/study-vault --private --source ~/study-vault --push`)
+(`gh repo create <user>/study-vault --private --source ~/study-vault --push`)
 and records the path with `vault.py where --set ~/study-vault`.
 
 ## 3. Layout

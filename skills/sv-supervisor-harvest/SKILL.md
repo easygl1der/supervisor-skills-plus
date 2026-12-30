@@ -29,6 +29,9 @@ See: references/harvest-procedure.md
 - Never merge on its own: show the diff and wait for the owner.
 - Never write names or project details into the library.
 - Never state a rule without a source.
+- Before closing a skill upgrade, run a before/after verification check
+  (linters plus a realistic routing or execution probe) and record the
+  result in a concise report or changelog note.
 
 ## Hand-offs
 

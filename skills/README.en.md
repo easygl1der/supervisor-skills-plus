@@ -13,10 +13,10 @@ group loads.
 | let the agent pick | describe the task; the matching `sv-<group>` routes it and tells you which sub-command it chose |
 | choose exactly | `/sv-write-polish`, `/sv-study-paper`, `/sv-figure-plot`, ... |
 
-Names are the same in Claude Code and Cursor. Only the 13 entries,
+Names are the same in Claude Code, Codex, Cursor, and Antigravity/Orca. Only the 13 entries,
 `research-core` and [`sv-help`](sv-help/SKILL.md) (which sv skill fits, or a
 plan table for a task that runs after you confirm; type `sv help`) sit
-in the agent's skill list; the 66 sub-commands do not, so adding
+in the agent's skill list; the 67 sub-commands do not, so adding
 precision does not crowd the list.
 
 ## Where this file sits
@@ -41,7 +41,7 @@ precision does not crowd the list.
 | [`sv-litreview`](sv-litreview/SKILL.md) | `-survey` `-map` | Survey-grade literature review (Academic MCP retrieval and batch verification); map of what you have read |
 | [`sv-proposal`](sv-proposal/SKILL.md) | `-kaiti` `-grant` `-statement` | Thesis proposal, grant application, research statement |
 | [`sv-experiment`](sv-experiment/SKILL.md) | `-feasibility` `-freeze` `-prereg` `-runs` `-anomaly` `-numbers` `-replication` | Opt-in feasibility probes, frozen inputs, pre-registered confirmatory analyses, runs log and exploration tree DAG, anomaly root-causing, traceable numbers and `T`/`E`/`TL` bound verification, replication artifact |
-| [`sv-write`](sv-write/SKILL.md) | `-skeleton` `-intro` `-section` `-polish` `-translate` `-critique` `-check` `-humanize-paper` `-humanize-zh` `-humanize-report` `-humanize-slides` `-humanize-letter` `-humanize-audit` `-panel` `-style-mine` `-style-apply` | Everything about prose: plan, draft, polish, translate, critique, de-AI in English or Chinese, a three-reviewer panel, venue style |
+| [`sv-write`](sv-write/SKILL.md) | `-skeleton` `-intro` `-section` `-polish` `-translate` `-critique` `-check` `-source-audit` `-humanize-paper` `-humanize-zh` `-humanize-report` `-humanize-slides` `-humanize-letter` `-humanize-audit` `-panel` `-style-mine` `-style-apply` | Everything about prose: plan (including living compendium outlines), draft, polish, translate, critique, primary-source word-by-word audit of author prose, de-AI in English or Chinese, a three-reviewer panel, venue style |
 | [`sv-figure`](sv-figure/SKILL.md) | `-design` `-drawio` `-plot` `-tikz` `-html` `-poster` `-explain` | Every kind of figure, from design advice to draw.io reconstruction and code plots |
 | [`sv-review`](sv-review/SKILL.md) | `-once` `-loop` `-panel` | Read-only pre-submission audit; bounded multi-round check; anti-slop multi-persona blind panel with Steelman-Variant self-doubt and anti-optimism referee gate |
 | [`sv-feedback`](sv-feedback/SKILL.md) | `-revise` `-guidance` `-rebuttal` | Tracked revisions from comments, expert guidance records, rebuttal plans |

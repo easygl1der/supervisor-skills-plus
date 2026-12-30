@@ -44,6 +44,7 @@ that belongs in the paper is `sv-figure`, not the study picture row.
 |---|---|
 | new prose the user asked to write | `sv-write-section` |
 | polish an existing note, or check that a claim is too strong | `sv-write-polish` |
+| word-by-word primary-source audit of author-written prose without modifying the original | `sv-write-source-audit` |
 | read-only audit, bounded re-check, or multi-persona blind panel before sharing a draft or framework | `sv-review` |
 | comments, meeting advice, or a rebuttal to track and answer | `sv-feedback` |
 

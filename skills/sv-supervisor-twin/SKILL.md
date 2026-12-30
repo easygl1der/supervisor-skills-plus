@@ -2,11 +2,12 @@
 name: sv-supervisor-twin
 description: >-
   Guides the distillation and maintenance of a project-local PI or advisor
-  research-twin living skill: an eight-trigger critique template, a
-  multi-tier blind critic escalation protocol (Tier 0 to Tier 4), and four
-  hard-stop convergence gates (G1-G4) with a round cap. Use when building a
-  private red-team persona that mirrors a researcher's recurring critical
-  instincts before reviews or advisor meetings.
+  research-twin living skill: an extensible 10-to-12-trigger critique
+  template (including author-prose audit, honest exploratory scope, and
+  post-compaction archaeology), a multi-tier blind critic escalation
+  protocol (Tier 0 to Tier 4), and four hard-stop convergence gates (G1-G4).
+  Use when building a private red-team persona that mirrors a researcher's
+  recurring critical instincts before reviews or advisor meetings.
 license: CC-BY-NC-SA-4.0
 disable-model-invocation: true
 ---
@@ -20,12 +21,14 @@ private names, lab notes, or domain parameters into this shared library.
 
 1. **Gather local evidence** from the project's private review notes,
    advisor comments, Q&A archive, ADRs, and negative-results log.
-2. **Instantiate the 8-trigger template** from
+2. **Instantiate the 10-to-12-trigger template** from
    `../sv-supervisor/references/pi-research-twin.md` (altitude check,
    canonical-textbook reconciliation, anti-premature inevitability,
    symmetric red-team, concrete counterexample with full metrics,
-   primary-source line check, role-reversal/contamination check, and
-   anti-optimism referee gate).
+   primary-source line check, role-reversal/contamination check,
+   anti-optimism referee gate, cluster/provenance/outsider readability,
+   proof honesty/reading flow, author-prose freeze & verbatim audit, and
+   post-compaction archaeology & goal-mode anti-early-stop).
 3. **Wire the bounded escalation protocol:** Tier 0 coordinator, Tier 1
    isolated A/B blind critics, Tier 2 local twin meta-critic, Tier 3
    targeted probes (at most 1 hop), and Tier 4 durable log with at most

@@ -187,6 +187,18 @@ method block states, in this order:
   `Sub-Gaussian -> Small-ball / Heavy-tailed`,
   `Correct specification -> Misspecification / Lin 2013 design-based`).
   [src: guide:STS/relaxation-pathways@018420f] (candidate)
+- **Five-part assumption counterexample & directed textbook reconciliation:**
+  When studying or critiquing a theoretical causal paper (`sv-study-paper`,
+  `sv-quickread-card`), avoid hand-waving what happens if an assumption is
+  dropped. For every load-bearing assumption, give: (1) formal statement,
+  (2) exact step in the proof where it enters, (3) a concrete minimal
+  numerical or algebraic counterexample showing failure when dropped,
+  (4) whether it can be weakened and at what cost, and (5) an explicit
+  directed relation to the field's canonical textbook (which setting nests
+  or generalizes which, never reversing direction). Pair key estimators and
+  variance estimators with a fixed-seed Box four-gate stress test
+  separating "wrong but useful" buffers from "wrong and not useful"
+  breakdowns. [src: user:2026-12-30] (candidate)
 
 ## Checklist additions
 
