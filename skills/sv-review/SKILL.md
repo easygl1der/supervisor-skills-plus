@@ -26,9 +26,12 @@ naming the two.
 |---|---|
 | review this paper, audit before submission, proofread, one day or one week before the deadline, submission-day runbook | `sv-review-once` |
 | final pass, check everything again, iterate until clean, re-check after a batch of fixes | `sv-review-loop` |
+| blind multi-persona panel, Steelman-Variant self-doubt, L1-L5 elevation, anti-optimism referee gate on a framework or contribution table | `sv-review-panel` |
 
 `sv-review-once` reports and never edits. `sv-review-loop` applies only
 rule-authorized edits, records them in a round log, and stops on a budget.
+`sv-review-panel` runs four isolated cold-start personas with an immutable
+issue ledger, span-guard rework, and a blind exit verdict.
 
 ## Hand-offs outside this group
 

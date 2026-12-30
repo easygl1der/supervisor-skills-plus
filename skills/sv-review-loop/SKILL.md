@@ -49,5 +49,6 @@ See: references/anti-sycophancy-gate.md
 ## Hand-offs
 
 - Submission gates (anonymity, artifact, template, forms): `sv-review-once`.
+- Multi-persona blind panel on frameworks or contribution tables: `sv-review-panel`.
 - Specific comments to resolve: `sv-feedback-revise`.
 - One quick wording pass: `sv-write-polish`.

@@ -44,7 +44,7 @@ that belongs in the paper is `sv-figure`, not the study picture row.
 |---|---|
 | new prose the user asked to write | `sv-write-section` |
 | polish an existing note, or check that a claim is too strong | `sv-write-polish` |
-| read-only audit, or a bounded re-check, before the manuscript leaves | `sv-review` |
+| read-only audit, bounded re-check, or multi-persona blind panel before sharing a draft or framework | `sv-review` |
 | comments, meeting advice, or a rebuttal to track and answer | `sv-feedback` |
 
 Skeleton, introduction, translation, critique with no edits, de-AI, and
@@ -69,6 +69,7 @@ Open the group SKILL.md for the row. Do not rebuild its table here.
 | weekly report or paper talk | `sv-slides` |
 | STATUS, TODO, ADRs, micro-decisions ledger, sources of truth, PreToolUse guardrails, meeting log | `sv-supervisor` (records row) |
 | lessons into research-core after a milestone | `sv-supervisor` (harvest row) |
+| distill a project-local PI/advisor research-twin critic | `sv-supervisor` (twin row) |
 
 `sv-supervisor-mode` is the skill that limits `sv-idea` to judging a new
 idea and `sv-experiment` to printed numbers that must be traceable. Do not

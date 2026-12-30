@@ -9,7 +9,7 @@ ADR 0021 与 ADR 0022 之后，本库按 13 个**组**组织。每组有一个�
 | 让 agent 自己挑 | 直接描述任务；对应的 `sv-<组>` 会路由，并告诉你选了哪个子命令 |
 | 精确指定 | `/sv-write-polish`、`/sv-study-paper`、`/sv-figure-plot` …… |
 
-Claude Code 和 Cursor 里名字完全一样。agent 的 skill 列表里只有 13 个总入口、`research-core` 和 [`sv-help`](sv-help/SKILL.md)（问该用哪个 sv skill，或把一件事排成计划表、你确认后再做，输入 `sv help` 即可）；64 个子命令不进列表，所以拆得再细也不会让列表变挤。
+Claude Code 和 Cursor 里名字完全一样。agent 的 skill 列表里只有 13 个总入口、`research-core` 和 [`sv-help`](sv-help/SKILL.md)（问该用哪个 sv skill，或把一件事排成计划表、你确认后再做，输入 `sv help` 即可）；66 个子命令不进列表，所以拆得再细也不会让列表变挤。
 
 ## 本文件的位置
 
@@ -25,7 +25,7 @@ Claude Code 和 Cursor 里名字完全一样。agent 的 skill 列表里只有 1
 
 | 组 | 子命令 | 覆盖什么 |
 |---|---|---|
-| [`sv-supervisor`](sv-supervisor/SKILL.md) | `-brief` `-init` `-records` `-harvest` `-mode` | 会话简报与路由、选哪个技能、把已有技能接起来做一步研究、项目初始化、STATUS / TODO / ADR / 微决策账本 / PreToolUse 护栏 / 日志、经验沉淀进 research-core |
+| [`sv-supervisor`](sv-supervisor/SKILL.md) | `-brief` `-init` `-records` `-harvest` `-mode` `-twin` | 会话简报与路由、选哪个技能、把已有技能接起来做一步研究、项目初始化、STATUS / TODO / ADR / 微决策账本 / PreToolUse 护栏 / 日志、经验沉淀进 research-core、项目级导师/PI 追问孪生模板 |
 | [`sv-quickread`](sv-quickread/SKILL.md) | `-card` `-style` | 一篇论文的九段式五分钟速读卡；可选风格卡 |
 | [`sv-study`](sv-study/SKILL.md) | `-quick-explain` `-paper` `-chapter` `-visual-explain` `-drill` `-bridge` | 理解优先的学习：复述、诊断、纠正；接回项目 |
 | [`sv-idea`](sv-idea/SKILL.md) | `-brainstorm` `-evaluate` `-fatal-flaws` | 五透镜盲法发散构思与重构算子、完整 idea 评估（含因果设计卡与符号门/kill-argument）、致命缺陷早筛（防误杀上限） |
@@ -35,7 +35,7 @@ Claude Code 和 Cursor 里名字完全一样。agent 的 skill 列表里只有 1
 | [`sv-experiment`](sv-experiment/SKILL.md) | `-feasibility` `-freeze` `-prereg` `-runs` `-anomaly` `-numbers` `-replication` | 可选可行性探针、冻结输入、预注册确证性分析（git 可审计）、运行日志与探索树 DAG、异常根因排查、可追溯数字与 `T`/`E`/`TL` 界核验、复现包 |
 | [`sv-write`](sv-write/SKILL.md) | `-skeleton` `-intro` `-section` `-polish` `-translate` `-critique` `-check` `-humanize-paper` `-humanize-zh` `-humanize-report` `-humanize-slides` `-humanize-letter` `-humanize-audit` `-panel` `-style-mine` `-style-apply` | 一切与文字有关的事：搭骨架、起草、润色、中译英、只挑毛病、按项目自己的写作规则检查、中英去 AI 味、三路合稿、期刊风格 |
 | [`sv-figure`](sv-figure/SKILL.md) | `-design` `-drawio` `-plot` `-tikz` `-html` `-poster` `-explain` | 各种图：设计建议、draw.io 重建、代码画图、TikZ、HTML、海报、讲解图 |
-| [`sv-review`](sv-review/SKILL.md) | `-once` `-loop` | 只读的投稿前终审；有轮数上限的多轮检查 |
+| [`sv-review`](sv-review/SKILL.md) | `-once` `-loop` `-panel` | 只读的投稿前终审；有轮数上限的多轮检查；反 Slop 四人格冷启动盲审 + 钢人变种自我怀疑 + 反乐观偏差领域专家闸门 |
 | [`sv-feedback`](sv-feedback/SKILL.md) | `-revise` `-guidance` `-rebuttal` | 意见逐条修改并核实、专家指导记录、rebuttal 规划 |
 | [`sv-slides`](sv-slides/SKILL.md) | `-weekly` `-talk` | 组会 Beamer：周报与论文讲解 |
 | [`research-core`](research-core/SKILL.md) | （不是命令） | 核心规则、领域与会议 profile、checklist、AI 协作守则、模板 |

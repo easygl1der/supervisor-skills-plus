@@ -27,6 +27,7 @@ called directly; they are not auto-selected.
 | new project, this repo has no `research.yaml` | `sv-supervisor-init` |
 | update STATUS or TODO, record a decision (ADR), sources of truth, sync guard, de-accrete docs, Linear mirror, log a group meeting | `sv-supervisor-records` |
 | harvest lessons at a milestone, propose rules for research-core, start a new field profile | `sv-supervisor-harvest` |
+| distill a PI or advisor research-twin living skill, set up G1-G4 bounded red-team escalation | `sv-supervisor-twin` |
 
 The former `sv-supervisor` text is in `references/procedure.md`, its
 brief script in `scripts/session_brief.py`. Which-skill questions and

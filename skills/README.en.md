@@ -16,7 +16,7 @@ group loads.
 Names are the same in Claude Code and Cursor. Only the 13 entries,
 `research-core` and [`sv-help`](sv-help/SKILL.md) (which sv skill fits, or a
 plan table for a task that runs after you confirm; type `sv help`) sit
-in the agent's skill list; the 64 sub-commands do not, so adding
+in the agent's skill list; the 66 sub-commands do not, so adding
 precision does not crowd the list.
 
 ## Where this file sits
@@ -33,7 +33,7 @@ precision does not crowd the list.
 
 | Group | Sub-commands | What it covers |
 |---|---|---|
-| [`sv-supervisor`](sv-supervisor/SKILL.md) | `-brief` `-init` `-records` `-harvest` `-mode` | Session brief and routing, which-skill help, a mode that carries out one research step, project start-up, STATUS / TODO / ADRs / micro-decisions ledger / PreToolUse guardrails / logs, lessons into research-core |
+| [`sv-supervisor`](sv-supervisor/SKILL.md) | `-brief` `-init` `-records` `-harvest` `-mode` `-twin` | Session brief and routing, which-skill help, a mode that carries out one research step, project start-up, STATUS / TODO / ADRs / micro-decisions ledger / PreToolUse guardrails / logs, lessons into research-core, project-local PI/advisor research-twin template |
 | [`sv-quickread`](sv-quickread/SKILL.md) | `-card` `-style` | Nine-section five-minute card of one paper; optional style card |
 | [`sv-study`](sv-study/SKILL.md) | `-quick-explain` `-paper` `-chapter` `-visual-explain` `-drill` `-bridge` | Understanding-first study with restatement and diagnosis; bridge to the project |
 | [`sv-idea`](sv-idea/SKILL.md) | `-brainstorm` `-evaluate` `-fatal-flaws` | Five-lens blind brainstorming with creative operators, full idea evaluation (with causal design card, notation gate, kill-argument), or calibrated fatal-flaws early gate |
@@ -43,7 +43,7 @@ precision does not crowd the list.
 | [`sv-experiment`](sv-experiment/SKILL.md) | `-feasibility` `-freeze` `-prereg` `-runs` `-anomaly` `-numbers` `-replication` | Opt-in feasibility probes, frozen inputs, pre-registered confirmatory analyses, runs log and exploration tree DAG, anomaly root-causing, traceable numbers and `T`/`E`/`TL` bound verification, replication artifact |
 | [`sv-write`](sv-write/SKILL.md) | `-skeleton` `-intro` `-section` `-polish` `-translate` `-critique` `-check` `-humanize-paper` `-humanize-zh` `-humanize-report` `-humanize-slides` `-humanize-letter` `-humanize-audit` `-panel` `-style-mine` `-style-apply` | Everything about prose: plan, draft, polish, translate, critique, de-AI in English or Chinese, a three-reviewer panel, venue style |
 | [`sv-figure`](sv-figure/SKILL.md) | `-design` `-drawio` `-plot` `-tikz` `-html` `-poster` `-explain` | Every kind of figure, from design advice to draw.io reconstruction and code plots |
-| [`sv-review`](sv-review/SKILL.md) | `-once` `-loop` | Read-only pre-submission audit; bounded multi-round check |
+| [`sv-review`](sv-review/SKILL.md) | `-once` `-loop` `-panel` | Read-only pre-submission audit; bounded multi-round check; anti-slop multi-persona blind panel with Steelman-Variant self-doubt and anti-optimism referee gate |
 | [`sv-feedback`](sv-feedback/SKILL.md) | `-revise` `-guidance` `-rebuttal` | Tracked revisions from comments, expert guidance records, rebuttal plans |
 | [`sv-slides`](sv-slides/SKILL.md) | `-weekly` `-talk` | Beamer decks for group meetings |
 | [`research-core`](research-core/SKILL.md) | (not a command) | Core rules, field and venue profiles, checklists, AI-collaboration rules, templates |
