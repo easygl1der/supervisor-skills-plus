@@ -18,7 +18,7 @@ Read-only adversarial verifier. Never edits the manuscript or proof source.
 
 ## Step 0: Load context
 
-Load `research-core` (`references/checklists/proofs.md` PR-01 to PR-10) and
+Load `research-core` (`references/checklists/proofs.md` PR-01 to PR-11) and
 the protocol references below. Run
 `python3 skills/sv-prove/scripts/proof_gap_scan.py` first to catch structural
 gaps, unverified sources, and hand-waving mechanically.
@@ -48,9 +48,11 @@ pass). Run:
   polytope vertices. Float or random hits stay `CANDIDATE` until confirmed in
   exact arithmetic.
 - For Lean 4 claims, verify via AXLE using
-  `python3 skills/sv-prove/scripts/lean_cloud_verify.py --statement stmt.lean proof.lean`
-  and inspect the PaperLib Axiom Ledger (only `propext`, `Quot.sound`,
-  `Classical.choice`; zero `sorry`; zero custom axioms).
+  `python3 skills/sv-prove/scripts/lean_cloud_verify.py --statement stmt.lean proof.lean`,
+  inspect the PaperLib Axiom Ledger (only `propext`, `Quot.sound`,
+  `Classical.choice`; zero `sorry`; zero custom axioms), and audit
+  `stmt.lean` parameters per `PR-11` so zero-axiom external-premise wrappers
+  are labeled `REDUCTION VERIFIED`, never end-to-end theorem proofs.
 
 ## Step 4: Dual audit, K-round reset, and Forced-Fresh Promotion
 

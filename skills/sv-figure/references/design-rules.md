@@ -8,6 +8,7 @@
 4. Caption rules
 5. Axis rules
 6. Decoration rules
+7. Data provenance, determinism, and cold-start outsider gate
 
 ## 1. Format rules
 
@@ -82,6 +83,7 @@
   times, show the variance. Error bars build trust.
 
 ## 6. Decoration rules
+7. Data provenance, determinism, and cold-start outsider gate
 
 - **No 3D**. Never use 3D bar charts, 3D pie charts, or 3D scatter
   unless the data is genuinely three-dimensional.
@@ -97,3 +99,27 @@
 Every violation adds noise and reduces credibility. Reviewers may
 not articulate the reason for their discomfort, but chartjunk
 signals amateurism.
+
+## 7. Data provenance, determinism, and cold-start outsider gate
+
+- **Single-source JSON-driven plotting (`FG-18`, `FG-20`, `FG-27`).** Every
+  plotted point, bar height, error bar, and text callout is read dynamically
+  from committed in-repo JSON outputs produced by deterministic scripts (use
+  explicit seeds and deterministic hashing such as `zlib.crc32`, never
+  process-salted `hash()`; zero references to temporary scratch logs).
+- **Explicit data-provenance tier (`FG-27`).** State directly in the figure
+  or caption whether results come from pure deterministic math, pure
+  synthetic simulation, public-topology semi-synthetic simulation (real
+  anonymized structure plus synthetic outcomes), or real empirical outcomes.
+  Never label semi-synthetic experiments as real empirical data; disclose
+  zero real outcome data upfront when applicable, and cite original public
+  dataset papers plus checksums.
+- **Zero internal IDs and exact axis semantics (`FG-28`).** Strip internal
+  archive indices, raw script flags, and machine-translated jargon from
+  human-facing titles and legends; double-check that axis labels match the
+  exact plotted quantity (such as relative CI-width ratio versus raw SD) and
+  report sample size and replicate count.
+- **Cold-start outsider visual check (`FG-29`).** Inspect every rendered
+  image directly after export and verify that an outside domain reader with
+  no access to author notes can read the comparison, test method, and
+  boundary conditions immediately.

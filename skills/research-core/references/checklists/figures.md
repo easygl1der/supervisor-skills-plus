@@ -270,3 +270,41 @@ Run by: sv-figure-design, sv-figure-drawio
 - Scope: core
 - Owner: sv-figure-design, sv-figure-drawio, sv-feedback-revise
 - Src: note:n07§A.8 FR20
+
+### FG-27 Explicit data-provenance tier and deterministic scripts
+- [ ] Check: Every numerical figure and caption declares its exact data tier
+  (deterministic math, pure synthetic simulation, public-topology
+  semi-synthetic simulation, or real empirical outcomes), states explicitly
+  when zero real outcome data is used, and renders from in-repo scripts with
+  deterministic seeds (no process-salted `hash()`, no temporary scratch paths,
+  no hardcoded annotations).
+- Why: Labeling semi-synthetic topology runs as real empirical data or
+  relying on transient scratch files triggers research-integrity concerns.
+- Status: candidate
+- Scope: core
+- Owner: sv-figure-design, sv-figure-plot, sv-experiment-numbers
+- Src: user:2026-12-30
+
+### FG-28 Zero internal archive IDs and verified axis semantics
+- [ ] Check: Human-facing titles, legends, and annotations contain no raw
+  internal archive codes, script flags, or machine-translated domain jargon;
+  every axis label matches the exact plotted quantity (for example, CI-width
+  ratio versus raw SD) with sample size and replicate count stated.
+- Why: Internal IDs and mislabeled ratios make figures unreadable to outside
+  reviewers and distort quantitative comparisons.
+- Status: candidate
+- Scope: core
+- Owner: sv-figure-design, sv-figure-plot, sv-review-panel
+- Src: user:2026-12-30
+
+### FG-29 Cold-start outsider visual inspection passed
+- [ ] Check: Every delivered figure image is inspected visually after
+  rendering by a fresh reviewer (or without author notes) to verify
+  self-explanatory layout, domain-standard terminology, and zero text
+  collisions or unexplained curves.
+- Why: Authors overlook visual jargon and missing setup context that outside
+  readers notice immediately.
+- Status: candidate
+- Scope: core
+- Owner: sv-figure-design, sv-review-panel, sv-review-once
+- Src: user:2026-12-30

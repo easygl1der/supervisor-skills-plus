@@ -38,6 +38,8 @@ own advisor feedback, accepted ADRs, Q&A archive, and negative-results log:
 | 6 | **Primary-source line verification** | Does every critique of prior work cite exact section, theorem, and original text (or explicitly mark `unverified`)? | Define the repo's verification tag for unread supplements |
 | 7 | **Role-reversal and contamination check** | Are randomness axes, asymptotic regimes, and pre- versus post-treatment (or train vs test) boundaries strictly separated? | List leakage and dual-role checks for the domain |
 | 8 | **Anti-optimism referee gate** | Did an independent cold referee strip hype, check cross-module consistency, and split composite scope? | Point to `sv-review/references/anti-optimism-referee.md` |
+| 9 | **Cluster framing, provenance & outsider readability** *(optional)* | Did we preserve a divergent exploratory plan instead of prematurely collapsing into one manuscript? Is data provenance (pure math / synthetic / public-topology semi-synthetic / real) explicit and reproducible? Can an outsider read every figure and term without internal IDs? | Bind to `FG-27..FG-29` and project terminology guide |
+| 10 | **End-to-end structural closure, proof honesty & reading flow** *(optional)* | Is there a canonical stage-by-stage comparison table, a 4-bucket proof ledger separating Lean wrappers from end-to-end proofs and unproved gaps, cross-doc notation consistency, and a cognitive-order reading guide? | Bind to `PR-11` and the field's canonical paper structure |
 
 Add project-specific triggers (9+) sparingly; keep the total living skill
 compact (under 220 lines) so it stays sharp and easy to audit.

@@ -3,7 +3,7 @@
 ## Contents
 
 1. Statement, obligations, and attribution (`PR-01` to `PR-06`)
-2. Repair, anti-sycophancy, verification labels, and exposition (`PR-07` to `PR-10`)
+2. Repair, anti-sycophancy, verification labels, and exposition (`PR-07` to `PR-11`)
 
 Every item starts as `candidate` per `references/core/precedence.md` section 5.
 
@@ -78,7 +78,7 @@ Every item starts as `candidate` per `references/core/precedence.md` section 5.
 - Owner: sv-prove-draft, sv-prove-audit
 - Src: guide:STS/proof-closure@018420f
 
-## 2. Repair, anti-sycophancy, verification labels, and exposition (`PR-07` to `PR-10`)
+## 2. Repair, anti-sycophancy, verification labels, and exposition (`PR-07` to `PR-11`)
 
 ### PR-07 Repair Priority Ladder respected
 - [ ] Check: Phase A (`L1`-`L3`) is exhausted with a written Phase A
@@ -125,3 +125,17 @@ Every item starts as `candidate` per `references/core/precedence.md` section 5.
 - Scope: core
 - Owner: sv-prove-readability, sv-review-loop
 - Src: guide:TTB/proof-readability@d074468
+
+### PR-11 Four-bucket proof honesty (end-to-end vs external-premise wrapper)
+- [ ] Check: Every formal verification summary inspects the frozen statement
+  hypotheses to separate true end-to-end kernel proofs from zero-axiom
+  **parameterized logic-reduction wrappers** (which pass unformalized lemmas
+  or asymptotic theorems as function parameters), labels wrappers as
+  `REDUCTION VERIFIED (conditional on explicit hypotheses)`, and lists
+  audited paper proofs separately from unproved numerical-only gaps.
+- Why: A zero-sorry, zero-axiom Lean wrapper around external hypotheses can
+  be misread as an end-to-end machine proof of an asymptotic theorem.
+- Status: candidate
+- Scope: core
+- Owner: sv-prove-audit, sv-review-panel, sv-review-once
+- Src: user:2026-12-30

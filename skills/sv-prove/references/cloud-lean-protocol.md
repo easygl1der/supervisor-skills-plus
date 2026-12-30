@@ -6,7 +6,7 @@
 2. Lean 4 writing craft (Plan -> Work -> Checkpoint -> Review -> Replan)
 3. Mathlib lookup before coding (LeanExplore and Loogle)
 4. Signature locking and strict `sorry` rejection
-5. PaperLib Axiom Ledger (`#print axioms` traffic-light zones)
+5. PaperLib Axiom Ledger and Four-Bucket Proof Honesty
 6. Using `scripts/lean_cloud_verify.py` and Able-to-Fail testing
 7. Sources
 
@@ -112,6 +112,22 @@ PaperLib Axiom Ledger format (required for Yellow zone):
 | Axiom ID | Lean axiom name | Cited paper and theorem | Hypotheses matched? | Source status |
 |---|---|---|---|---|
 | `AX-01` | `PaperLib.freedman_martingale_tail` | Freedman (1975) Thm 1.6 | Yes (bounded diff + variance proxy) | `checked-now` |
+
+### 5.1 Four-Bucket Proof Honesty (guarding against zero-axiom wrapper overclaiming)
+
+A Lean 4 proof can pass `#print axioms` in the **Green** zone (`0-sorry`,
+`0-axiom`) while still taking unformalized lemmas or asymptotic theorems (for
+example, a martingale CLT or fourth-moment bound) as explicit theorem
+parameters (`h_clt`, `h_moment_ub`). Before reporting completion to an
+advisor or co-author, inspect the locked `*_stmt.lean` hypotheses and split
+every claim across four buckets:
+
+| Bucket | Exact status | Required audit label |
+|---|---|---|
+| **A1: End-to-end kernel proof** | Proved from primitive definitions in Lean 4 (`0-sorry`, `0-axiom`, zero theorem-shaped placeholder hypotheses) | `FORMALLY VERIFIED (end-to-end Lean 4)` |
+| **A2: Parameterized logic reduction** | `0-sorry`, `0-axiom`, but passes unformalized lemmas/theorems as explicit parameters | `REDUCTION VERIFIED (conditional on explicit hypotheses: ...)`; **never** claim the wrapped theorem itself is machine-proved |
+| **B: Audited paper proof** | Line-checked prose proof + dual audit + numerical stress tests, with explicit regime assumptions | `AUDIT_PASS (non-formal, assumptions: ...)` |
+| **C / D: Open gaps & falsified paths** | Numerical-only discoveries, unproved conjectures, or external unread sources / falsified dead ends | `UNPROVED / OPEN` or `FALSIFIED / EXTERNAL BLOCKER` |
 
 ## 6. Using `scripts/lean_cloud_verify.py` and Able-to-Fail testing
 

@@ -45,7 +45,9 @@ anti-optimism domain-expert referee pass.
    against `LEDGER.md`; Track B spawns a brand-new blind Area Chair
    (`FORCED_FRESH_PENDING`, `omit_author_thinking=True`) to emit
    `CLEAN_PASS`, `REVISE`, or `ESCALATED_BLOCKED` with at most 3 irreducible
-   human forks. Hard cap: `max_rounds = 3`.
+   human forks; when figures or multi-document clusters are delivered,
+   Track C runs a cold-start outsider visual, provenance, terminology, and
+   cognitive reading-order check. Hard cap: `max_rounds = 3`.
 
 ## Load
 

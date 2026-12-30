@@ -4,7 +4,7 @@
 
 1. Purpose and trigger order
 2. Four-tier cold grading rubric
-3. Five mandatory referee red lines
+3. Six mandatory referee red lines
 4. Output format and restrained rewrite
 5. Sources
 
@@ -44,13 +44,17 @@ one grade. Do not average or soften grades:
    mismatch, unproved headline promise, or content spanning 2 to 3 separate
    papers. Must be cut or split before any advisor or external review.
 
-## 3. Five mandatory referee red lines
+## 3. Six mandatory referee red lines
 
-1. **End-to-end consistency (closed loop).** Check whether the problem
-   definition / estimand, core theorem / engine, uncertainty or evaluation
-   metric, and secondary adjustments all act on the **same** object under
-   compatible assumptions. Flag any mismatch where Section 2 defines A while
-   Section 4 only validates B.
+1. **End-to-end consistency and estimand-vs-inference assumption tension.**
+   Check whether the problem definition / estimand, core theorem / engine,
+   uncertainty or evaluation metric, and secondary adjustments all act on the
+   **same** object under compatible assumptions. Flag both direct mismatches
+   (Section 2 defines A while Section 4 only validates B) and hidden
+   narrative tensions (for example, claiming "model-free" or "assumption-free"
+   from point estimation while variance estimation, CLT, or fixed-grid
+   quadrature silently requires linearity, bounded degree, or omits
+   discretization bias).
 2. **Anti-composite scope split.** One paper gets one razor-sharp primary
    theme. Flag piled-on patches and return an explicit three-bucket cut:
    - **Paper 1:** tight, self-contained, provable or testable core;
@@ -68,6 +72,12 @@ one grade. Do not average or soften grades:
    restrained voice of a senior researcher: distinguish proved versus
    conjectured versus open, name exact boundary conditions, and remove all
    sales adjectives.
+6. **Four-bucket proof and formalization honesty.** Whenever formal
+   verification or completed theorems are claimed, inspect formal statement
+   hypotheses directly to separate true end-to-end kernel proofs from
+   zero-axiom external-premise logic wrappers (`REDUCTION VERIFIED`), keep
+   audited paper proofs paired with their exact regime assumptions, and list
+   numerical-only discoveries or unproved gaps explicitly.
 
 ## 4. Output format and restrained rewrite
 

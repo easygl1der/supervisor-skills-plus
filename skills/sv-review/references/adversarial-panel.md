@@ -105,6 +105,11 @@ prior drafts:
   B, and C), bring every route to comparable mathematical and executable
   verification depth first. Never pit a fully drafted favorite against a
   two-sentence sketch.
+- **Exploratory research cluster vs converged manuscript:** when the owner asks
+  for a divergent research plan or idea map, keep parallel branches radiating
+  from the core problem with equal visibility and open sub-questions; present
+  Paper 1 / Paper 2 cuts as a reference table rather than silently collapsing
+  the workspace into a single converged manuscript draft.
 
 ## 5. Round 1: Four cold-start incompatible-incentive personas
 
@@ -117,7 +122,7 @@ prior review threads). **Never average their verdicts.**
 | **P1: Minimalist paradigm breaker** | Cut bloat, split composite papers, ask which simpler baseline makes the proposal redundant | Minimal split plan plus one killer simpler-baseline rebuttal |
 | **P2: Proof and assumption auditor** | Catch line-level algebra bugs, hidden regularity conditions, and cross-module assumption clashes | Exact line citations, formula gap, or runnable counterexample |
 | **P3: Subfield historian judge** | Prevent repackaging and missing citations (**hard rule:** no CRITICAL novelty veto without naming a published paper) | Exact prior work names, differing axis, and unread-source list |
-| **P4: Applied reality and authenticity auditor** | Stress-test under realistic sparse/skewed regimes and audit thinking-process authenticity | One decisive regime falsification plus cut-only authenticity list |
+| **P4: Applied reality, provenance, and authenticity auditor** | Stress-test under realistic sparse/skewed regimes; audit 3-tier data provenance (pure math / pure synthetic / public-topology semi-synthetic, zero real-data overclaiming, deterministic seeding, zero scratch paths, JSON-driven plots); audit thinking-process authenticity | One decisive regime falsification, data-provenance & reproducibility audit, plus cut-only authenticity list |
 
 Log every finding in an immutable ledger (`LEDGER.md`) using id
 `CL-r<round>-p<persona>-<nn>`, severity `BLOCKER`, `MAJOR`, or `MINOR`, exact
@@ -148,6 +153,13 @@ criterion.
   and spawn a fresh reviewer with `omit_author_thinking=True`. Pass ONLY the
   current draft (`draft_v2.md`), stripped of logs, fix lists, and author
   commentary. Never allow a stateful reviewer to declare `CLEAN_PASS` alone.
+- **Track C (cold-start outsider visual, terminology, and reading-order gate,
+  required whenever figures or multi-document research clusters are
+  delivered):** without author context, inspect every rendered figure image
+  visually, verify zero internal archive IDs or machine-translated jargon,
+  verify self-explanatory axes/captions/provenance, and confirm that reading
+  guides follow cognitive climbing order (core problem and main methods first,
+  exhaustive literature tables and compliance/DGP appendices after).
 - **Allowed verdicts:** `CLEAN_PASS`, `REVISE`, or `ESCALATED_BLOCKED`.
 - **Hard stop:** `max_rounds = 3`, with a fresh critic reset every 2 rounds.
   Surface **at most 3 irreducible decision forks** to the human owner, each
