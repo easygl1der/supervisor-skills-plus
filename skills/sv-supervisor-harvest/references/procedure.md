@@ -10,6 +10,7 @@
 - Step 0: Load context
 - Inputs
 - Procedure
+- Lightweight modes: `--quick` and `--prune`
 - New field: `--new-field <name>`
 - Checklist
 - Outputs
@@ -169,6 +170,28 @@ line and Changelog on its first harvest; add one line to the repo
 merges.
 
 See also `harvest-procedure.md`
+
+## Lightweight modes: `--quick` and `--prune`
+
+To prevent accretive rule bloat between major milestones, prefer zero-sum
+updates using carrier precedence `L0 Code/Scripts > L1 Git/Agent Hooks >
+L2 Thin Constitution > L3 Skills > L4 Live Data Packs`:
+
+- **`--quick` (in-session capture):**
+  1. Stratify every lesson into `explicit` (user explicitly confirmed a
+     durable habit) or `tentative` (observed once in this session).
+  2. Route `tentative` lessons to a project inbox (`knowledge/learn-inbox.md`)
+     and promote them only when count reaches `>= 2` or the owner confirms.
+  3. Apply `capture-antipatterns`: never capture one-off debugging details,
+     rules already enforced by a deterministic linter, or speculative claims.
+  4. Never edit `AGENTS.md` or skills if a deterministic script or data table
+     can enforce the rule instead.
+- **`--prune` (zero-sum cleanup):**
+  1. Audit auto-loaded skills against recent usage and context budgets; demote
+     unused specialist skills to manual invocation (`disable-model-invocation: true`).
+  2. Collapse duplicate rule blocks into a single source of truth (SSOT).
+  3. Delete prose reminders whose checks have already moved into L0 scripts or
+     L1 hooks, and prune stale or contradictory memory entries.
 
 ## New field: `--new-field <name>`
 

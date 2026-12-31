@@ -2,11 +2,10 @@
 name: sv-idea
 description: >-
   Entry point for generating and judging research ideas: five-lens
-  brainstorming with creative operators, full evaluation with fatal-flaws
-  gate, calibrated novelty limits, causal design card, theory notation and
-  kill-argument checks, lifecycle matching, and verdict. Routes to one
-  sv-idea sub-command and says which. Use when brainstorming directions or
-  judging whether an idea is worth pursuing.
+  brainstorming, Phase-0 exploratory kill gate with baseline reduction and
+  toy counterexamples, fatal-flaws checks, calibrated novelty limits, causal
+  design cards, and verdict scoring. Routes to one sv-idea sub-command and
+  says which. Use when brainstorming or vetting research directions.
 license: CC-BY-4.0
 ---
 

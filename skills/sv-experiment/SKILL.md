@@ -1,12 +1,12 @@
 ---
 name: sv-experiment
 description: >-
-  Entry point for traceable experiments and simulations: opt-in feasibility
-  probes, freezing inputs, pre-registration, runs log and exploration tree,
-  anomaly root-causing, checked numbers and bound verification, and
-  replication packages. Routes to one sv-experiment sub-command and says
-  which. Use when benchmarking, pre-registering, running, debugging,
-  reporting, or packaging experiments.
+  Entry point for traceable experiments and simulations: feasibility probes,
+  frozen inputs, pre-registration, run logs, exploration trees, anomaly
+  root-causing, checked numbers, bound verification, and replication
+  packages. Routes to one sv-experiment sub-command and says which. Use when
+  benchmarking, pre-registering, running, debugging, reporting, or packaging
+  empirical experiments.
 license: CC-BY-NC-SA-4.0
 ---
 

@@ -1,11 +1,11 @@
 ---
 name: sv-figure
 description: >-
-  Entry point for every figure task: design advice for a paper's core
-  figures, draw.io reconstruction of a reference image, plots from code,
-  TikZ, HTML or SVG figures, posters, and explanatory figures for learning.
-  Routes to one sv-figure sub-command and says which. Use when the user asks
-  to design, draw, plot or rebuild anything visual.
+  Entry point for figure tasks: design advice for core paper figures,
+  draw.io reconstruction of reference images, code plots, TikZ, HTML, SVG
+  figures, posters, and explanatory diagrams. Routes to one sv-figure
+  sub-command and says which. Use when the user asks to design, draw, plot,
+  or rebuild visuals.
 license: CC-BY-NC-SA-4.0
 ---
 

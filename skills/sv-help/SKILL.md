@@ -1,11 +1,10 @@
 ---
 name: sv-help
 description: >-
-  Answers which sv skill fits a request, or turns a task into a plan table
-  of steps, skills, who runs each, and what the user decides, then waits
-  for the user to confirm before sv-supervisor-mode runs it. Use when the
-  user types sv help, asks which sv skill to use, wants a skill map, or
-  brings a research task.
+  Answers which sv skill fits a request, or turns a research task into a
+  plan table of steps, skills, owners, and user decisions, waiting for
+  confirmation before sv-supervisor-mode runs it. Use when the user asks for
+  sv help, a skill map, or task routing.
 license: CC-BY-NC-SA-4.0
 ---
 

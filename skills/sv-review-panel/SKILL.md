@@ -15,9 +15,25 @@ disable-model-invocation: true
 
 # sv-review-panel
 
-Bounded, non-oscillating adversarial review panel combining self-skepticism
-gates, four cold-start blind personas, immutable ledger rework, and an
-anti-optimism domain-expert referee pass.
+Bounded, non-oscillating adversarial review panel reserved for `submission`
+tier and major direction locks (do not trigger on routine `explore` drafts;
+use `sv-idea-fatal-flaws` or a single clean-room referee there). Combines
+self-skepticism gates, isolated cold-start personas, immutable ledger
+rework, and an anti-optimism domain-expert referee pass.
+
+## HERO Scope Lock and Honesty Rules
+
+- **HERO 2-line Scope Lock:** Judge strictly what is written. Never impose
+  forced defect quotas or manufacture hypothetical bugs; `waive` (sound as
+  written) is a valid first-class verdict.
+- **Model transparency:** When a cross-vendor flagship model is unavailable,
+  tag the verdict `same-family / provisional`.
+- **Single-paragraph kill-argument (`<= 200` words):** Every panel verdict
+  must distill the strongest single rejection argument into one crisp
+  paragraph.
+- **Anti-washout (`UNRESOLVED_DISAPPEARANCE`):** Across rounds `R1 -> R2`,
+  any `LEDGER.md` item dropped without an explicit file/line fix or recorded
+  `waive` justification is flagged `UNRESOLVED_DISAPPEARANCE` and blocks pass.
 
 ## Sequence
 
@@ -28,26 +44,24 @@ anti-optimism domain-expert referee pass.
    innovation altitude, scout out-of-seed top-venue neighbors if trapped at
    L3-L4, and stress-test coupled modules jointly.
 3. **Step 0 (firewall and alignment):** scan the project negative-results
-   log and equalize verification depth across candidate routes A/B/C before
+   log (Conditioned Negative Memory) and verify clean-room scope before
    comparison.
-4. **Round 1 (cold-start blind panel):** spawn four isolated read-only
-   personas (minimalist, proof auditor, subfield historian, applied reality
-   and authenticity auditor) with `omit_author_thinking=True`. Never average
+4. **Round 1 (cold-start blind panel):** spawn isolated read-only personas
+   (minimalist, proof auditor, subfield historian, applied reality and
+   authenticity auditor) with `omit_author_thinking=True`. Never average
    scores. Log every item in `LEDGER.md` as `CL-r<round>-p<persona>-<nn>`.
 5. **Rework with lock:** fix in strict order (math/logic, attribution and
    scope split, cut-only de-AI pass, regression check `1R`), guarded by
    `../sv-review-loop/scripts/span_guard.py`.
 6. **Domain-expert referee gate:** grade every contribution claim (Tiers
    1-4), check end-to-end consistency, split composite scope into Paper 1
-   versus Paper 2 versus Cut, write the Reviewer 2 four-strike list, and
-   produce a restrained de-hyped rewrite.
-7. **Round 2 exit gate:** Track A verifies fixes and zero regressions
-   against `LEDGER.md`; Track B spawns a brand-new blind Area Chair
-   (`FORCED_FRESH_PENDING`, `omit_author_thinking=True`) to emit
-   `CLEAN_PASS`, `REVISE`, or `ESCALATED_BLOCKED` with at most 3 irreducible
-   human forks; when figures or multi-document clusters are delivered,
-   Track C runs a cold-start outsider visual, provenance, terminology, and
-   cognitive reading-order check. Hard cap: `max_rounds = 3`.
+   versus Paper 2 versus Cut, write the Reviewer 2 four-strike list plus
+   the `<= 200`-word kill-argument, and produce a restrained rewrite.
+7. **Round 2 exit gate:** Track A verifies fixes, zero regressions, and zero
+   `UNRESOLVED_DISAPPEARANCE` rows against `LEDGER.md`; Track B spawns a
+   fresh blind Area Chair (`FORCED_FRESH_PENDING`, `omit_author_thinking=True`)
+   to emit `CLEAN_PASS`, `REVISE`, or `ESCALATED_BLOCKED` (hard cap:
+   `max_rounds = 3`).
 
 ## Load
 

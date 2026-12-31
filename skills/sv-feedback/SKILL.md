@@ -2,11 +2,10 @@
 name: sv-feedback
 description: >-
   Entry point for handling feedback: turns comments from advisors,
-  co-authors, reviewers or agents into tracked revisions with IDs, one
-  change per comment and diff verification; records expert guidance with
-  actions and follow-up; and plans peer-review rebuttals by reviewer
-  mindset and strategy. Routes each request to one sv-feedback sub-command
-  and says which. Use when feedback, advice or reviews arrive.
+  co-authors, reviewers, or agents into tracked revisions with IDs and diff
+  verification, records expert guidance with follow-up, and plans
+  peer-review rebuttals. Routes to one sv-feedback sub-command and says
+  which. Use when feedback, advice, or reviews arrive.
 license: CC-BY-NC-SA-4.0
 ---
 

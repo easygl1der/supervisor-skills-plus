@@ -79,13 +79,22 @@ one grade. Do not average or soften grades:
    audited paper proofs paired with their exact regime assumptions, and list
    numerical-only discoveries or unproved gaps explicitly.
 
-## 4. Output format and restrained rewrite
+## 4. Output format, HERO scope lock, and restrained rewrite
+
+Apply the **HERO 2-line Scope Lock**: judge strictly what is written, impose
+zero forced defect quotas, and treat `waive` / "sound as written" as a valid
+outcome. When cross-vendor flagship review is unavailable, label the report
+`same-family / provisional`. Across rework rounds, any prior finding that
+vanishes without an explicit fix or `waive` note triggers
+`UNRESOLVED_DISAPPEARANCE`.
 
 Return four concise blocks:
 
-1. Graded claim table: `Claim | Tier (1-4) | Closest prior work | Exact gap or mismatch | Action (keep / demote / split / cut)`.
-2. End-to-end consistency findings (exact section or equation pairs).
-3. Paper 1 vs Paper 2 vs Cut scope split table.
+1. Single-paragraph **kill-argument** (`<= 200` words) stating the sharpest
+   reason a hostile top-venue referee would reject the current draft (or an
+   explicit statement that no fatal rejection argument holds).
+2. Graded claim table: `Claim | Tier (1-4) | Closest prior work | Exact gap or mismatch | Action (keep / demote / split / cut)`.
+3. End-to-end consistency findings and Paper 1 vs Paper 2 vs Cut scope split.
 4. Reviewer 2 four-strike list plus advisor 30-second scan notes, followed
    by the restrained replacement table.
 

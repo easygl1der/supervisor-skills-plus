@@ -26,11 +26,25 @@ The canonical count is at most two fatal flaws per idea. If the list
 exceeds two, the idea's direction itself is wrong and a pivot is
 required.
 
-**Step 0 (Negative-Results Firewall):** Before evaluating F1-F10, scan the
-project's `knowledge/NEGATIVE-RESULTS.md` (if present). Any idea whose core
-mechanism collides with a previously verified counterexample or breakdown
-boundary must either cite an explicit escape mechanism or be flagged
-immediately before spending proof or simulation effort.
+**Step 0 (Phase-0 Exploratory Kill Gate & Negative-Results Firewall):** Before
+evaluating F1-F10 or investing in large simulations/proofs, run five cheap
+blocking checks:
+1. **Conditioned Negative-Results scan:** Inspect `knowledge/NEGATIVE-RESULTS.md`
+   (if present). Any idea colliding with a verified counterexample must state
+   which tested condition explicitly changed (`Retry when`), or terminate early.
+2. **10-line Contract & 2-line VoI gate:** State setting, target estimand,
+   kill criteria, and what scientific decision changes if it succeeds; drop
+   low-VoI engineering detours immediately.
+3. **5-line Baseline Reduction Test:** In the simplest linear/classical regime,
+   check algebraically whether the proposed estimator or variance collapses to
+   a known textbook or incumbent theorem.
+4. **Toy Counterexample First:** Spend 5 minutes trying to kill the core lemma
+   on a 3-4 unit exact-arithmetic toy instance before writing full proofs or
+   scaled Monte Carlo scripts.
+5. **Anti-Epicycle & Anti-Claim-Narrowing Lock:** Never bolt extra patch
+   branches onto a failing route, and never salvage a broken core by shrinking
+   claims into vacuity; return `NOT READY` or a **Valid Negative Termination**
+   (logged as a first-class finding).
 
 ## 2. Ten canonical fatal flaws
 

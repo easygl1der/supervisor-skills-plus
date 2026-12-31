@@ -2,10 +2,10 @@
 name: sv-slides
 description: >-
   Entry point for LaTeX Beamer decks for math and statistics group meetings:
-  a weekly report that carries last week's next steps forward, or a critical
-  paper talk with estimand, identification and reproducibility slides,
-  compiled, linted and rendered. Routes to one sv-slides sub-command and
-  says which. Use when the user needs group-meeting slides.
+  weekly reports carrying prior next steps forward, or critical paper talks
+  covering estimand, identification, and reproducibility, compiled and
+  linted. Routes to one sv-slides sub-command and says which. Use when
+  preparing group-meeting slides.
 license: CC-BY-NC-SA-4.0
 ---
 

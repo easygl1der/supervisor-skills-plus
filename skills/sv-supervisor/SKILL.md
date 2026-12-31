@@ -1,10 +1,11 @@
 ---
 name: sv-supervisor
 description: >-
-  Entry point for a research project: session brief, start-up, records,
-  lessons, which-skill help, and a mode that runs the work by loading other
-  skills. Routes to one sv-supervisor sub-command and says which. Use when
-  starting a session, picking a skill, or carrying out the research.
+  Entry point for a research project: session briefs, start-up, decision
+  records, zero-sum lesson harvesting and pruning, skill routing help, and
+  an execution mode coordinating other skills. Routes to one sv-supervisor
+  sub-command and says which. Use when starting a session, managing project
+  records, or harvesting lessons.
 license: CC-BY-NC-SA-4.0
 ---
 

@@ -1,12 +1,11 @@
 ---
 name: sv-study
 description: >-
-  Entry point for understanding-first study: explains a concept, works
-  through a paper or textbook chapter one idea at a time with the learner's
-  restatement and diagnosis, draws explanatory figures, runs optional
-  drills, and bridges learning to the project. Routes to one sv-study sub-
-  command and says which. Use when the user wants to really understand
-  something.
+  Entry point for understanding-first study: explains concepts, works
+  through papers or textbook chapters one idea at a time with learner
+  restatement and diagnosis, draws explanatory figures, runs drills, and
+  bridges learning to projects. Routes to one sv-study sub-command. Use when
+  studying a concept or paper deeply.
 license: CC-BY-NC-SA-4.0
 ---
 

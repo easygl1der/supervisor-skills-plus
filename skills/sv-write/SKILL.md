@@ -1,11 +1,11 @@
 ---
 name: sv-write
 description: >-
-  Entry point for research writing: skeletons, sections, polish, translation,
-  critique, primary-source audits of author prose, de-AI in English or
-  Chinese, a parallel review panel, and venue style. Routes to one sv-write
-  sub-command and says which. Use when the user asks to write, revise,
-  fact-check, polish, de-AI or style research text.
+  Entry point for research writing: paper skeletons, section drafting,
+  polish, translation, critique, read-only primary-source audits of author
+  prose, English or Chinese de-AI editing, parallel review panels, and venue
+  style mining. Routes to one sv-write sub-command and says which. Use when
+  drafting, revising, fact-checking, polishing, or styling text.
 license: CC-BY-NC-SA-4.0
 ---
 

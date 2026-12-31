@@ -55,8 +55,15 @@ for `APPLICATION`) and write `docs/theory/FRAMEWORK_DESIGN.md`:
 - Numbered assumptions classified as primitive vs. high-level.
 - Lemma dependency DAG from primitives to main theorems (acyclic, hardest
   step flagged).
+- **Cheap-Fatal-First Verification Funnel:** Order verification strictly as
+  (1) 3-4 unit exact-arithmetic toy counterexample attempt, (2) 5-line
+  baseline reduction check against incumbents, (3) focused manual proof of
+  the hardest lemma, (4) optional Lean 4 Checkpoint A (blind back-translation
+  of `stmt.lean` before proving), and (5) scaled Monte Carlo last.
 - Claim Evidence Ledger stub specifying required match levels (`T`, `E`, or
-  `TL`) for every rate or bound claim.
+  `TL`) with **Dual-Axis Proof-vs-Empirical decoupling** (never infer proof
+  soundness from passing simulations, and never treat a conditional formal
+  wrapper as empirical validity).
 
 See: ../sv-prove/references/theory-design.md
 See: ../sv-prove/references/bound-verification.md

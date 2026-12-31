@@ -74,8 +74,11 @@ Record the chosen track's outputs in `docs/theory/FRAMEWORK_DESIGN.md`.
   restatement).
 - `T5` Acyclic lemma dependency DAG flagging the hardest technical step.
 - `T6` Boundary cases and known failure modes when each assumption drops.
-- `T7` Verification plan (analytical checks, Compute Node falsification,
-  optional AXLE cloud Lean 4 skeleton).
+- `T7` Verification plan following the **Cheap-Fatal-First Funnel** (3-4 unit
+  exact toy counterexample -> 5-line incumbent reduction check -> focused
+  manual proof -> optional Lean 4 Checkpoint A blind back-translation before
+  proving -> scaled simulations last, keeping Proof and Empirical axes
+  decoupled).
 
 ### METHODOLOGY track (`M1` to `M7`)
 - `M1` Population or finite-population estimand defined before estimator.

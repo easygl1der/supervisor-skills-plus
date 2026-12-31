@@ -1,11 +1,11 @@
 ---
 name: sv-litreview
 description: >-
-  Entry point for literature work: a survey-grade investigation with frozen
-  questions, adversarial search, verified citations and a calibrated
-  synthesis, or a literature map built from the cards and notes already
-  read. Routes to one sv-litreview sub-command and says which. Use when the
-  user needs a survey, related work, or a map of their reading.
+  Entry point for literature work: survey-grade investigations with frozen
+  questions, adversarial search, verified citations, and calibrated
+  synthesis, or literature maps built from cards and notes already read.
+  Routes to one sv-litreview sub-command and says which. Use when the user
+  needs a survey, related work, or reading map.
 license: CC-BY-NC-SA-4.0
 ---
 

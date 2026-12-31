@@ -1,12 +1,12 @@
 ---
 name: sv-prove
 description: >-
-  Entry point for mathematical and statistical theory work: framework design
-  with literature anchoring, structured proof drafting, adversarial proof
-  auditing with cloud Lean 4 checks, repair ladders, assumption sharpening,
-  and content-preserving exposition polish. Routes to one sv-prove
-  sub-command and says which. Use when designing theorems, drafting, checking,
-  repairing, sharpening, or polishing proofs.
+  Entry point for mathematical and statistical theory work:
+  literature-anchored design, proof drafting, cheap-fatal-first adversarial
+  proof audits with cloud Lean 4 checks, repair ladders, assumption
+  sharpening, and exposition polish. Routes to one sv-prove sub-command and
+  says which. Use when designing theorems, drafting, checking, repairing,
+  sharpening, or polishing proofs.
 license: CC-BY-NC-SA-4.0
 ---
 

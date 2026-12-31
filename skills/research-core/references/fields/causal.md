@@ -2,17 +2,18 @@
 
 Code: CI
 Status: partial
-Version: 0.3 (2026-12-29)
+Version: 0.5 (2027-01-01)
 Scope: causal inference methods and applied causal studies (identification
 arguments, design-based estimators, sensitivity analysis). Current rules lean
 on econometrics-journal guides; statistics and epidemiology conventions are
 not yet evidenced.
 
 ## Contents
-Sources; Paper types; Typical structure (with Method block for quick reads);
-What reviewers and advisors care about; Tone and phrasing; Citation norms;
-Figures and tables; Rigor and threats; Checklist additions; Known
-disagreements; Unknown; Changelog.
+Sources; Paper types; Typical structure (with 6-Step Draft Skeleton and
+Method block); What reviewers and advisors care about; Eight Causal
+Inference Blocker Sanity Checks; Tone and phrasing; Citation norms; Figures
+and tables; Rigor and threats; Checklist additions; Known disagreements;
+Unknown; Changelog.
 
 Rules follow `references/core/precedence.md`. Every rule from the Awesome
 Journal Skills guides (AJS) is a candidate: the guides are published but
@@ -71,6 +72,27 @@ apply, including the rule that causal language needs a causal design
 - Counterfactuals and policy claims are limited to objects the
   identification argument delivers. [src: guide:AJS/ecta-identification@932eb23] (candidate)
 
+### Standard 6-Step Causal Draft Skeleton
+When drafting or evaluating a candidate causal method or route (including
+negative or aborted branches documented for transparency), write all six
+steps explicitly so readers can verify every link without hidden notation:
+1. **Setting and explicit assumptions:** fixed or superpopulation structure,
+   assignment mechanism, interference scope, and a strict split between
+   point-estimation assumptions and variance/asymptotic assumptions.
+2. **Estimand (with minimal toy example):** formal population target plus a
+   3-4 unit hand-calculated example showing what the estimand measures.
+3. **Point estimator and adjustment mechanism:** step-by-step derivation from
+   baseline HT/difference-in-means to any centering, weighting, or covariate
+   adjustment, noting exact degenerate or zeroed-out components.
+4. **Inference, variance estimator, and testing:** closed-form variance
+   estimator, conservatism/consistency regime conditions, and any finite-sample
+   randomization test.
+5. **Exact breakdown points, counterexamples, and principled critique:**
+   algebraic reduction to incumbents, smallest counterexamples where coverage
+   or unbiasedness fails, and honest scope limits.
+6. **Disposition verdict:** keep, demote to supporting lemma, pivot to design
+   change, or valid negative termination. [src: user:2027-01-01] (candidate)
+
 ### Method block for quick reads
 When sv-quickread or study summarises a causal paper on one page, the
 method block states, in this order:
@@ -107,6 +129,38 @@ method block states, in this order:
    convenient model. [src: guide:AJS/jbes-identification-strategy@932eb23] (candidate)
 6. Separate what is identified nonparametrically from what rests on
    functional-form assumptions. [src: guide:AJS/ecta-identification@932eb23] (candidate)
+
+## Eight Causal Inference Blocker Sanity Checks
+Run these eight domain redlines before endorsing any causal estimator,
+variance bound, or methodological route:
+1. **Unit-vs-dyad / baseline reduction check:** Does reordering sums or
+   aggregating outcomes algebraically collapse the proposed estimator or
+   variance into an existing unit-level or incumbent theorem?
+2. **Estimand authenticity (anti-goalpost-moving):** Is the target estimand
+   substantively meaningful, or reverse-engineered to keep a convenient score
+   unbiased (check weighting distortions under binary step outcomes)?
+3. **Point-vs-inference assumption split:** Does the narrative advertise
+   "model-free" or "no exposure mapping" from point estimation while variance
+   conservatism or CLT silently requires linearity, additivity, or bounded
+   degree?
+4. **Interaction and binary-outcome survival:** Under pairwise endpoint
+   interactions or bounded binary outcomes, test a 3-4 unit star and triangle
+   by hand; flag if the variance bound loses conservatism or drops core
+   interactions retained by incumbents.
+5. **Centering / adjustment degeneracy and fairness:** Verify whether
+   leave-out centering zeroes out any advertised channel, and never compare a
+   zero-covariate scalar centering rate against a $d$-dimensional regression
+   adjustment rate.
+6. **Baseline fidelity (no strawman comparisons):** Confirm every benchmark
+   script implements the actual incumbent estimator named in figure titles and
+   tables rather than a stripped SUTVA strawman.
+7. **Primitive vs. high-level regularity honesty:** Flag theorems whose
+   asymptotic corollaries rely on unproved spectral, concentration, or
+   consistency assumptions presented as finished proofs.
+8. **Design-change over analytic epicycles:** When single-stage randomization
+   collapses exposure support, ask whether a simpler experimental design
+   (e.g., two-stage saturation or stratified probabilities) solves the root
+   cause without stacking multi-stage analytic patches. [src: user:2027-01-01] (candidate)
 
 ## Tone and phrasing
 - Keep three kinds of statement visibly apart: assumed, proved in this
@@ -348,6 +402,31 @@ method block states, in this order:
 - Owner: sv-experiment-runs, sv-experiment-numbers, sv-review-once
 - Src: lit:crump2009; lit:rambachan2023; user:2026-12-30
 
+### CI-14 Baseline algebraic reduction and 3-node toy counterexample gate
+- [ ] Check: Every new causal estimator or variance bound passes a 5-line
+  algebraic reduction check against closest incumbents (verifying it does not
+  collapse to an existing theorem) and a 3-4 unit exact-arithmetic toy test
+  (including pairwise interactions and binary step outcomes) before scaled
+  simulations or full proofs.
+- Why: Hidden reductions and pairwise-interaction variance failures are caught
+  in minutes on 3-node graphs rather than after weeks of epicycle building.
+- Status: candidate
+- Scope: field:ci
+- Owner: sv-idea-fatal-flaws, sv-prove-design, sv-prove-audit
+- Src: user:2027-01-01
+
+### CI-15 Estimand-inference assumption parity and 6-step draft completeness
+- [ ] Check: Causal method drafts explicitly separate point-estimation
+  assumptions from variance/CLT assumptions, verify no strawman baseline or
+  zero-vs-$d$-covariate unfair comparison, and present all six steps from
+  setting and assumptions through exact breakdown points and disposition.
+- Why: Mixing model-free point claims with linear-additive inference hides
+  load-bearing restrictions and prevents honest evaluation by referees.
+- Status: candidate
+- Scope: field:ci
+- Owner: sv-write-section, sv-review-once, sv-review-panel
+- Src: user:2027-01-01
+
 ## Known disagreements
 - Meaning of "identification": in applied economics it often means a
   credible research design for a causal effect; in econometric theory it
@@ -379,3 +458,5 @@ method block states, in this order:
   (dual-track refutation & sensitivity battery, Sävje exposure split + 4-topology
   interference stress, studentized FRT / biclique non-sharp null guard, and
   overlap/ESS/Crump + HonestDiD pre-trend guard).
+- 0.5 (2027-01-01): added Eight Causal Inference Blocker Sanity Checks,
+  Standard 6-Step Causal Draft Skeleton, and CI-14 / CI-15.

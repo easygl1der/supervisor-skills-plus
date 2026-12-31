@@ -1,12 +1,11 @@
 ---
 name: sv-review
 description: >-
-  Entry point for reviewing a manuscript before it leaves the group: a read-
-  only pre-submission audit with sub-checklists and a submission-day
-  runbook, or a bounded multi-round check of research fit, venue style and
-  language with a round log. Routes to one sv-review sub-command and says
-  which. Use when the user asks to review, audit, proofread or re-check a
-  draft.
+  Entry point for reviewing a manuscript before it leaves the group:
+  read-only pre-submission audits, bounded multi-round copy and style checks
+  with round logs, or submission-tier blind multi-persona panels with HERO
+  scope locks. Routes to one sv-review sub-command and says which. Use when
+  auditing, proofreading, or reviewing drafts.
 license: CC-BY-NC-SA-4.0
 ---
 
@@ -30,8 +29,10 @@ naming the two.
 
 `sv-review-once` reports and never edits. `sv-review-loop` applies only
 rule-authorized edits, records them in a round log, and stops on a budget.
-`sv-review-panel` runs four isolated cold-start personas with an immutable
-issue ledger, span-guard rework, and a blind exit verdict.
+`sv-review-panel` is reserved for `submission` tier and major direction
+locks (not routine exploration); it runs isolated cold-start personas with
+HERO scope lock, an immutable issue ledger, span-guard rework, and a blind
+exit verdict.
 
 ## Hand-offs outside this group
 

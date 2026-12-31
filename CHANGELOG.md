@@ -6,6 +6,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added & Refined (Phase-0 Kill Gate, Cheap-Fatal-First Proof Funnel, HERO Scope Lock & Zero-Sum Harvest, 2027-01-01)
+- `rules/AGENTS.md`: added 3-tier assurance split (`explore | advisor-brief | submission`), Conditioned Negative Memory preflight, clean-room blind refereeing, and `same-family / provisional` transparency rule.
+- `sv-idea`: added Phase-0 Exploratory Kill Gate (10-line Proof/Idea Contract, 5-line Baseline Reduction Test, Toy Counterexample First, Anti-Epicycle Occam Rule, Anti-Claim-Narrowing `NOT READY`, 2-line VoI gate, and Valid Negative Termination).
+- `sv-prove`: added Cheap-Fatal-First Verification Funnel, Lean Checkpoint A blind back-translation before proving, Dual-Axis Proof-vs-Empirical decoupling, and 6-type restatement drift check.
+- `sv-review`: gated `sv-review-panel` to `submission` / major locks; embedded HERO 2-line Scope Lock (no forced defect quotas, first-class `waive`), `same-family / provisional` label, single-paragraph `<= 200`-word kill-argument, and `UNRESOLVED_DISAPPEARANCE` anti-washout check.
+- `sv-supervisor-harvest`: added `--quick` (Explicit vs. Tentative inbox capture + capture-antipatterns) and `--prune` (zero-sum deduplication and budget enforcement along `Code > Hooks > Thin Rules > Skills > Data Packs`).
+- `research-core/references/fields/causal.md`: added Eight Causal Inference Blocker Sanity Checks, Standard 6-Step Causal Draft Skeleton, and checklists `CI-14` and `CI-15`.
+- Tightened all 15 auto-invocable hub descriptions to 44-46 words for zero-eviction context budgets.
+
 ### Added (ADR 0022: `sv-prove` group, Cloud Lean 4, ideation/feasibility/anomaly sub-commands, and PreToolUse guardrails, 2026-12-29)
 - New 13th group `sv-prove` with six slash-only sub-commands (`sv-prove-design`,
   `sv-prove-draft`, `sv-prove-audit`, `sv-prove-repair`, `sv-prove-sharpen`,

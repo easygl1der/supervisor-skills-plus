@@ -2,30 +2,42 @@
 
 ## Contents
 
-1. Statement gate and provability triage
+1. Statement gate, Cheap-Fatal-First funnel, and restatement drift
 2. S0-S3 computed severity matrix
 3. Five canonical failure certificates
 4. Dual-mode critic: K-round reset and Forced-Fresh Promotion
 5. Erratic genius cross-model triage
 6. Compute Node numerical and CAS falsification
 7. Anti-agreeableness and 3-round escalation
-8. Honest verification labels
+8. Honest verification labels and Dual-Axis decoupling
 9. Sources
 
-## 1. Statement gate and provability triage
+## 1. Statement gate, Cheap-Fatal-First funnel, and restatement drift
 
-Before inspecting line-by-line algebra, audit one theorem or tight lemma
-cluster at a time (never 20+ pages in one context) through two gates:
+Before inspecting line-by-line algebra, follow the **Cheap-Fatal-First
+Verification Funnel** on one theorem or tight lemma cluster at a time (never
+20+ pages in one context):
 
-1. **Statement gate:** Verify every hypothesis, domain, norm, constant
-   dependence, and quantifier order is explicit inside the theorem
-   statement. Missing hidden hypotheses fail PR-01 immediately.
-2. **Provability triage:** Classify the theorem before deep checking:
+1. **Toy counterexample & reduction first:** Test a 3-4 unit exact-arithmetic
+   instance to kill broken claims early and run a 5-line algebraic reduction
+   check against incumbent baselines.
+2. **Statement gate & 6-type restatement drift check:** Verify every
+   hypothesis, domain, norm, constant dependence, and quantifier order is
+   explicit inside the theorem statement (PR-01), and verify prose/abstract
+   restatements introduce none of the six drift types: (a) dropped quantifier
+   or regime qualifier, (b) strengthened conclusion, (c) unproved primitive
+   condition advertised as proved, (d) estimand-to-estimator conflation,
+   (e) rate or scaling mismatch, (f) wrapper/reduction labeled end-to-end.
+3. **Provability triage:** Classify the theorem before deep checking:
    - `PROVABLE AS STATED`: statement appears true; proceed to full line check.
    - `PROVABLE AFTER WEAKENING`: likely false as stated, true under an
      identifiable extra condition or weaker bound.
    - `NOT CURRENTLY JUSTIFIED`: counterexample found or core mechanism
      absent.
+4. **Lean Checkpoint A (blind back-translation):** Before investing proof
+   effort in Lean 4, have a blind reader back-translate `stmt.lean` into
+   informal mathematics to catch hidden vacuous hypotheses or mismatched
+   definitions early.
 
 ## 2. S0-S3 computed severity matrix
 
@@ -137,15 +149,20 @@ scratch/compute/<theorem-id>/
   proof to silence a LaTeX warning; any edit after approval invalidates the
   audit pass.
 
-## 8. Honest verification labels
+## 8. Honest verification labels and Dual-Axis decoupling
 
+- Keep **Proof Soundness** and **Empirical/Applied Validity** strictly
+  decoupled on two independent axes: passing Monte Carlo simulations never
+  upgrades an unproved claim, and a clean formal reduction under strong
+  hypotheses never proves empirical realism.
 - A passing non-formal audit is labelled **`AUDIT_PASS (non-formal)`** (and
   capped at **`Conditionally verified`** if any Obligation Ledger row has
   `unverified-source`).
 - Never label a non-formal review `"proved"` or `"formally verified"`.
-- Label **`FORMALLY VERIFIED (Lean 4)`** ONLY when a Lean 4 kernel run
-  (e.g., AXLE `verify_proof`) exits 0 with zero `sorry`, standard axioms
-  only, and a verified statement-match against the informal theorem.
+- Label **`FORMALLY VERIFIED (Lean 4)`** ONLY when Checkpoint A
+  back-translation and a Lean 4 kernel run (e.g., AXLE `verify_proof`) exit
+  0 with zero `sorry`, standard axioms only, and a verified statement-match
+  against the informal theorem.
 
 ## 9. Sources
 

@@ -59,15 +59,20 @@ When candidates feel incremental or stuck, apply operators from
 - **Type-B (independent narrowing):** Hand surviving candidates to a fresh
   reviewer or human checkpoint (`sv-idea-fatal-flaws` under
   `novelty-verdict-limits.md`).
-- **Anti-packaging rule:** Keep one clean core mechanism. Answer an
-  objection directly or log it as a named risk; never absorb objections by
-  bolting on extra modules, gates, or qualifiers.
+- **Anti-packaging and Anti-Epicycle Occam rule:** Keep one clean core
+  mechanism. Never absorb an objection or failure mode by bolting on extra
+  patches, multi-stage workarounds, or derivative branches. Prefer a simple
+  design change over stacked analytic fixes; if a direction needs epicycles
+  to survive, log a valid negative termination and escalate to the owner.
 
-## Step 4: Method-first candidate cards
+## Step 4: Method-first cards and Phase-0 Kill Gate
 
-Lead every candidate with 2-4 plain-language steps of what is actually
-built, proved, or run, followed by the Two-Sentence Explain-It Test.
-Optionally seed `docs/exploration_tree.yaml` with `question` nodes.
+Lead every candidate with a 10-line Idea/Proof Contract (setting, estimand,
+plain-language steps, kill criteria, and a 2-line Value-of-Information check:
+what concrete decision changes if this succeeds?). Require a 5-line Baseline
+Reduction Check (does it collapse to an incumbent theorem in the simplest
+case?) and a 3-node toy counterexample attempt before writing large code or
+proofs. Optionally seed `docs/exploration_tree.yaml`.
 
 See: ../sv-idea/references/ideation-operators.md
 See: ../sv-idea/references/novelty-verdict-limits.md
